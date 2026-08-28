@@ -497,18 +497,17 @@ The gateway can send Telegram notifications when it receives incoming messages.
 | **Chat messages** | Notifications for messages in the gateway's personal chat (NOEMA Chat) |
 
 ### Backup & Restore
-
 #### What's included in a Backup
-
 | Category | Files |
 |----------|-------|
-| **configs** | reticulum.cfg, noema_bridge.cfg (including access/chat_access/llm settings), nomadnet.cfg, i2p tunnels |
-| **identity** | LXMF Bridge identity (`lxmfy_data`/`lxmfy_config`), reticulum identity, i2p router keys, tunnel keys, rns destinations, chat lxmf identity |
+| **configs** | reticulum.cfg, noema_bridge.cfg (including access/chat_access/llm settings), nomadnet.cfg, i2p tunnels, dashboard_override.conf (systemd watchdog) |
+| **identity** | LXMF Bridge identity (`lxmfy_data`/`lxmfy_config`), reticulum identity, i2p router keys, tunnel keys, i2p_reticulum.dat, rns destinations, chat lxmf identity |
 | **pages** | All Nomadnet .mu files |
 | **scripts** | All .py and .sh scripts |
-| **data** | chat_history, chat_contacts, chat_files, monitored_nodes |
+| **data** | chat_history, chat_contacts, chat_files, monitored_nodes, node_tracker.json (Node Tracker node list) |
 
 > ℹ️ **monitored_nodes** is the accumulated node list shown on the [[Nodes]] tab. It's part of the backup, so the node radar doesn't start from a blank slate after a restore.
+
 
 #### Creating a backup
 

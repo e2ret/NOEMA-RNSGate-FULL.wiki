@@ -29,7 +29,6 @@ NOEMA RNSGate Full — расширенная версия шлюза, объе�
 | Возможность | Lite | Full |
 |--------------|------|------|
 | Вкладка **Nodes** — радар видимых узлов сети (LXMF/Nomadnet/PropNode/RNS) по количеству хопов | — | ✅ |
-| Несколько подключённых RNode одновременно (переключение вкладками) | одна плата | ✅ несколько |
 | RF Activity — лог принятых LoRa-пакетов (RSSI/SNR построчно) | — | ✅ |
 | Interference Events — автодетект помех по росту уровня шума | — | ✅ |
 | Доп. графики RNode: Ch. Load, Rate, TX bps, Battery, CPU Temp (для плат, которые их отдают) | базовые графики | ✅ расширенные |
@@ -91,7 +90,6 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 | Feature | Lite | Full |
 |---------|------|------|
 | **Nodes** tab — radar of visible network nodes (LXMF/Nomadnet/PropNode/RNS) by hop count | — | ✅ |
-| Multiple RNode devices connected at once (switch via tabs) | one board | ✅ several |
 | RF Activity — log of received LoRa packets (RSSI/SNR per line) | — | ✅ |
 | Interference Events — automatic detection when the noise floor rises | — | ✅ |
 | Extra RNode charts: Ch. Load, Rate, TX bps, Battery, CPU Temp (for boards that report them) | basic charts only | ✅ extended |

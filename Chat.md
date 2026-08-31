@@ -6,6 +6,10 @@ The **CHAT** tab is the gateway's direct LXMF chat. It lets you message any LXMF
 
 Shown at the bottom of the left panel. Matches the **NOEMA Chat** address in the [[Addresses]] tab. Share it with whoever you want to start chatting with.
 
+### Display name
+
+The **My name…** field at the bottom of the contacts panel sets your display name — this is the name visible to other users in Sideband and CrossTalk as your gateway name. Type a name and press **Enter** or click **✓** to save. Applied after the next dashboard restart.
+
 ### Contacts
 
 #### Adding a contact
@@ -40,10 +44,10 @@ You can send a file and a text caption at the same time.
 ### Notifications
 
 When a new message arrives:
-
 - **Sound** — always plays, regardless of which chat is open
 - **Toast** — a pop-up notification at the bottom of the screen
 - **Browser push** — if allowed in the browser
+- **Unread badge** — shown over the Chat button in the navigation bar in any state (collapsed or expanded)
 
 #### Sound settings
 
@@ -60,7 +64,6 @@ Settings are saved in the browser's localStorage.
 ### History management
 
 In [[System]] → **Chat Settings**:
-
 - **Save limits** — set storage limits (message count, file size)
 - **Clean files now** — delete attachment files over the limit
 - **Clear all history** — completely clear history and files for all chats
@@ -70,7 +73,6 @@ Or, in an open chat → **Remove** — deletes the contact, history, and files.
 ### Mobile version
 
 On screens ≤600px, chat runs in a single-pane mode:
-
 - Starting screen — contact list
 - Tap a contact — go to chat
 - **‹** button — back to contacts

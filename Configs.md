@@ -2,7 +2,9 @@
 
 The **CONFIGS** tab lets you edit all the gateway's configuration files right in the browser, no SSH required.
 
-### TEXT mode
+The tab is split into two halves: the **text editor** on the left, and the **RNS Interfaces** panel on the right.
+
+### Text editor
 
 Raw config text editor. Tabs:
 
@@ -38,25 +40,39 @@ Example of adding a TCP interface manually:
   target_port = 4242
 ```
 
-### RETICULUM FORM mode
+After saving the reticulum config, a banner appears prompting a dashboard restart — changes take effect after the restart.
 
-A visual editor for the Reticulum config. Split into two sections:
+### RNS Interfaces
 
-#### Core parameters
+The right half of the tab is the **RNS Interfaces** panel. This is the most visible difference from Lite: you can manage interfaces without opening the text editor or hunting down the right config section by hand.
 
-- `enable_transport` — enable packet transit through the gateway
-- `share_instance` — allow local apps to connect
-- Shared instance ports
+#### enable_transport
 
-#### Interfaces (INTERFACES)
+The top pill toggles packet transit for the whole node (`enable_transport`). The dot shows the current value from the config; the **ON / OFF** button saves the change immediately.
 
-Interface cards in two columns. Every parameter can be edited for each one.
+#### Interface cards
 
-**Buttons:**
+Each interface is shown as a card with:
 
-- **+ ADD INTERFACE** — add a new interface, choosing its type
-- **DELETE** — mark an interface for deletion (applied on save)
-- **SAVE & RESTART** — save the config and restart Reticulum
+- **Type icon** — AutoInterface, TCPClient/Server, RNode, I2P, etc.
+- **Status dot** — green (Up), red (Down), amber (OFF · LIVE — disabled in config but still running, restart needed), gray (disabled)
+- **Name** and **type** in monospace, plus live metrics if available (bitrate, ↑TX, ↓RX, peers, noise floor, airtime)
+- Three action buttons:
+  - **Power** — toggle `enabled = yes/no` and save to config
+  - **Edit** (pencil) — open an inline form to edit all parameters for that interface; click **← Back** to close
+  - **Delete** (trash) — remove the interface from the config
+
+#### Pending-restart banner
+
+If the saved config differs from what the running Reticulum instance has loaded (e.g. you toggled an interface), an amber banner appears:
+
+> Config differs from the running instance — restart to apply
+
+Click **RESTART** to restart the dashboard (and the Reticulum stack inside it). The page reloads automatically once the service is back up.
+
+#### Adding an interface
+
+Click **+ ADD** — an inline form opens above the interface list. Select the type, fill in the fields, click **ADD**. The new interface is saved to the config immediately.
 
 When adding an interface, every type the Reticulum Network Stack supports is available:
 
@@ -71,16 +87,7 @@ When adding an interface, every type the Reticulum Network Stack supports is ava
 | **UDPInterface** | UDP broadcast |
 | **SerialInterface** | Serial port |
 
-### RNS Interfaces — quick toggles
-
-To the right of the editor is the **RNS Interfaces** panel. This is the most visible difference from Lite: you can flip `enable_transport` and individual interfaces on and off in one click, without opening the text editor or hunting down the right config section by hand.
-
-- The status dot shows the state (green — enabled, gray — disabled)
-- Each card's **On / Off** button toggles that interface
-- The top **enable_transport** card toggles packet transit for the whole node
-- The **↻** button reloads the list from the live config
-
-After toggling, a **✓ Saved — restart to apply** status appears — the change is saved to the config, but takes effect after a restart (the **SAVE & RESTART** button above, or **System → Quick Commands → RESTART RNSD**).
+The **↻** button reloads the interface list from the live config and refreshes live status from `rnstatus`.
 
 ### File locations
 

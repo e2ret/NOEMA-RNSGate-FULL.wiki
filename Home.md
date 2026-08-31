@@ -14,7 +14,6 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 | [[Nodes]] | Radar of visible Reticulum network nodes |
 | [[I2P]] | Anonymous network |
 | [[Nomadnet]] | Pages and scripts |
-| [[Monitor]] | LXMF and interface monitoring |
 | [[Logs]] | Service logs and the built-in terminal |
 | [[Chat]] | Built-in P2P chat |
 | [[Configs]] | Configuration file editor |

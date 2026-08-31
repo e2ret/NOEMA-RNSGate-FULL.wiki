@@ -1,6 +1,6 @@
-# Logs — Service logs and the built-in terminal
+# Logs — Service logs, built-in terminal, and LXMF Messages
 
-The **LOGS** tab shows system service logs without needing SSH. In Full it's split into two columns: the log viewer on the left (same as Lite), and a **full web terminal** on the right, which Lite doesn't have.
+The **LOGS** tab shows system service logs without needing SSH. In Full it's split into three columns: the log viewer on the left, a **full web terminal** in the center, and **LXMF Messages** on the right.
 
 ### Log viewer
 
@@ -18,7 +18,6 @@ The **LOGS** tab shows system service logs without needing SSH. In Full it's spl
 **noema_lxmf_bridge** — logs for the MQTT bridge and the Reticulum stack running inside it: broker connection, incoming/outgoing messages, errors, interface activity, routes, announces.
 
 Signs of normal operation:
-
 ```
 Connected to MQTT broker
 LXMF message received from ...
@@ -31,7 +30,7 @@ Published to MQTT topic message/lxmf/receive
 
 ### Built-in terminal
 
-To the right of the logs is a full terminal (built on xterm.js), connected to the device's real shell through the dashboard's server. It lets you run arbitrary commands **right from the browser**, no SSH client needed.
+The center column is a full terminal (built on xterm.js), connected to the device's real shell through the dashboard's server. It lets you run arbitrary commands **right from the browser**, no SSH client needed.
 
 - **↺** — reconnect the terminal (open a new session)
 - **Clear** — clear the terminal screen (doesn't end the session itself)
@@ -40,10 +39,15 @@ To the right of the logs is a full terminal (built on xterm.js), connected to th
 > ⚠️ **Security note.** This terminal gives full access to the device's command line — it's effectively the same as SSH access, minus the SSH password: if the dashboard is reachable, so is the device. Don't expose the dashboard's port to the internet without additional protection (VPN, a reverse proxy with authentication, IP restrictions, etc.) — otherwise the terminal (and the whole dashboard) becomes reachable by anyone.
 
 Typical uses for the terminal:
-
 - Quick `journalctl`, `systemctl status`, `df -h` checks without switching to an SSH client
 - One-off debugging of a [[Nomadnet]] script right on the spot
 - Manual config file operations not covered by the [[Configs]] tab
+
+### LXMF Messages
+
+The right column shows a live feed of all LXMF messages passing through the gateway — both incoming and outgoing. Previously shown on the Monitor tab (removed in this version).
+
+Each entry shows the timestamp, direction, sender/recipient address, and message content. The **CLEAR** button clears the display without affecting any stored data.
 
 ### SSH equivalent
 

@@ -14,8 +14,8 @@ Run commands without SSH:
 |---------|-------------|
 | **PORTS** | List connected USB devices (`lsusb`, `ls /dev/ttyUSB*`) |
 | **RNSTATUS** | Status of all Reticulum interfaces |
-| **RESTART RNSD** | Restart Reticulum (in Full, this re-initializes the RNS stack inside `noema_lxmf_bridge`) |
 | **RESTART LXMF** | Restart LXMF Bridge |
+| **RESTART DASHBOARD** | Restart the dashboard (and the Reticulum stack running inside it). The page reloads automatically once the service is back up. |
 | **MEMORY** | RAM usage |
 | **UPTIME** | System uptime |
 | **CLEAN LOGS** | Clear system logs |
@@ -76,7 +76,7 @@ The setting is stored in the browser's localStorage (so it's per browser/device 
 
 | Action | Description |
 |--------|-------------|
-| **Restart Dashboard** | Restarts only the web app (with a background delay — the button responds before the process restarts) |
+| **Restart Dashboard** | Restarts the dashboard and the Reticulum stack. The page reloads automatically once the service is back up. |
 | **Reboot Device** | Reboots the whole device |
 | **Reset All Identity** | Resets all cryptographic keys |
 
@@ -260,7 +260,7 @@ If an update is available — an **UPDATE** button appears. If a component is mi
 | LoRa not detected | Quick Commands → PORTS, check the USB cable |
 | MQTT BROKER: ERR | Check the broker IP in Configs, login, password |
 | Service crashed | Logs → pick the service, or the built-in terminal: `journalctl -u service_name -n 50` |
-| No route to contact | Quick Commands → RESTART RNSD, wait 30–60 sec; check network visibility on the [[Nodes]] tab |
+| No route to contact | Quick Commands → RESTART DASHBOARD, wait 30–60 sec; check network visibility on the [[Nodes]] tab |
 | Dashboard won't open | `systemctl restart dashboard` over SSH (the built-in terminal isn't reachable in this case, since the dashboard itself isn't responding) |
 | I2P unstable | Normal for the first 5–10 minutes after startup |
 | Forgot the gateway's IP | Check your router's client list, or `ping noema.local` |

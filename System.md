@@ -39,13 +39,19 @@ If an orange **⬆ UPDATE** badge appears in the dashboard header, a new version
 If the version is old and the **⬆ Update NOEMA** button isn't there yet (or the dashboard won't open):
 
 ```bash
-cd /root/NOEMA-RNSGate-Lite && git fetch origin && git reset --hard origin/main
+cd /root/NOEMA-RNSGate-FULL && git fetch origin && git reset --hard origin/main
 systemctl restart dashboard noema_lxmf_bridge
 ```
 
 This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services. You can also run this from the built-in terminal on the [[Logs]] tab if the dashboard itself opens but you need to run the command by hand.
 
 > ⚠️ **Don't edit project files manually over SSH** (`install.sh`, `app.py`, `index.html`, etc.) — git doesn't track such edits as a commit, and the next auto-update will fail with `Your local changes... would be overwritten by merge`, aborting the update. If you edited something manually for testing, either revert it (`git checkout -- filename`) or accept that it'll be overwritten by the command above on the next update.
+
+> ⚠️ **Don't copy files into the project directory manually** (e.g. via `scp` without committing) — git treats them as untracked and will abort the update with `untracked working tree files would be overwritten by merge`. Fix: remove the untracked files or folder first, then pull:
+> ```bash
+> rm -rf /path/to/untracked-folder
+> git pull
+> ```
 
 ### Maintenance
 

@@ -1,5 +1,8 @@
 # Configs — Configuration file editor
 
+<img width="800" alt="configs" src="https://github.com/user-attachments/assets/7dcc1943-4596-4a73-8539-39ec3b502cbf" />
+
+
 The **CONFIGS** tab lets you edit all the gateway's configuration files right in the browser, no SSH required.
 
 The tab is split into two halves: the **text editor** on the left, and the **RNS Interfaces** panel on the right.

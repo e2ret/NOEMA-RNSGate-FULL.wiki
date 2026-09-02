@@ -1,5 +1,8 @@
 # Nodes — Radar of visible nodes
 
+<img width="800" alt="nodes" src="https://github.com/user-attachments/assets/2c2dd5f5-b7f0-4018-b733-fe9f52791096" />
+
+
 The **NODES** tab is a feature that doesn't exist in Lite. The gateway passively listens to announces on the Reticulum network and remembers every node it has ever heard — whether or not you've exchanged any messages with it. This tab shows those nodes on a radar by hop distance and as a table.
 
 ### Radar (NETWORK MAP)

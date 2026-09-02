@@ -8,16 +8,16 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 
 | Page | Description |
 |------|--------------|
-| [[Services]] | Service management |
-| [[Addresses]] | All gateway addresses |
-| [[RNode]] | LoRa telemetry, RF activity, interference |
-| [[Nodes]] | Radar of visible Reticulum network nodes |
-| [[I2P]] | Anonymous network |
-| [[Nomadnet]] | Pages and scripts |
-| [[Logs]] | Service logs and the built-in terminal |
-| [[Chat]] | Built-in P2P chat |
-| [[Configs]] | Configuration file editor |
-| [[System]] | Backup, updates, reset |
+| [[01 Services]] | Service management |
+| [[02 Addresses]] | All gateway addresses |
+| [[03 RNode]] | LoRa telemetry, RF activity, interference |
+| [[04 Nodes]] | Radar of visible Reticulum network nodes |
+| [[05 I2P]] | Anonymous network |
+| [[06 Nomadnet]] | Pages and scripts |
+| [[07 Logs]] | Service logs and the built-in terminal |
+| [[08 Chat]] | Built-in P2P chat |
+| [[09 Configs]] | Configuration file editor |
+| [[10 System]] | Backup, updates, reset |
 
 ### How Full differs from Lite
 

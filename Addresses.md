@@ -1,5 +1,8 @@
 # Addresses — Gateway Addresses
 
+<img width="800" alt="adresses" src="https://github.com/user-attachments/assets/f6a0b98f-8fc1-4c93-b45e-5287da01ce27" />
+
+
 The **ADDRESSES** tab — all gateway addresses in one place with copy buttons.
 
 ### Addresses

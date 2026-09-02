@@ -1,5 +1,8 @@
 # System — System and Maintenance
 
+<img width="800" alt="system" src="https://github.com/user-attachments/assets/f0a4d400-50b5-4360-a0c1-9eb10223aa07" />
+
+
 The **SYSTEM** tab contains maintenance tools, component updates, access control, and backup management.
 
 The tab is split into two columns: left — actions and maintenance (Quick Commands, Maintenance, System), right — settings (Chat Settings, Access Control, Telegram, Backup & Restore, Versions).

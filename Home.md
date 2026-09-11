@@ -31,6 +31,7 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 | One-click enable/disable toggles for interfaces in Configs, no text editing | — | ✅ |
 | Built-in web terminal (a real shell in the browser) on the Logs tab | — | ✅ |
 | Dashboard polling frequency setting (Fast/Normal/Slow) for weak hardware | — | ✅ |
+| **SDR** tab — RTL-SDR spectrum waterfall and real LoRa packet detection (Meshtastic/MeshCore, SF/BW/CR/level/SNR/CRC per packet) | — | ✅ |
 | `rnsd` as a separate systemd service | ✅ separate service | Reticulum runs inside the dashboard process — there's no separate `rnsd` service |
 
 ### Home Assistant integration

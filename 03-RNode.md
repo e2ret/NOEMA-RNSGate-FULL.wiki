@@ -131,3 +131,5 @@ Maximum depends on the chip and local regulations. For SX1262, typically 17–22
 - **High Airtime** (>50%) — channel is congested, consider changing frequency
 - **RSSI < -120 dBm** — weak signal, needs an antenna with better gain or positioning
 - **RF Activity is empty even though a transmitter nearby is active** — check that frequency/bandwidth/SF match the other side, and check the antenna's physical connection
+
+> ℹ️ RNode only tells you about traffic on its own configured channel. To passively scan a wider range, or to detect Meshtastic/MeshCore LoRa traffic that isn't part of your Reticulum network at all, see the [[SDR]] tab (needs a separate RTL-SDR dongle).

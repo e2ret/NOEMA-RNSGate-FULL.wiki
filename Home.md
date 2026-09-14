@@ -1,6 +1,6 @@
 # NOEMA RNSGate Full — Documentation
 
-[![Translate](https://img.shields.io/badge/Translate-To_Your_Language-red)](https://translate.google.com/translate?sl=auto&u=https://github.com/e2ret/NOEMA-RNSGate-FULL)
+[![Translate](https://img.shields.io/badge/Translate-To_Your_Language-red)](https://translate.google.com/translate?sl=auto&u=https://github.com/e2ret/NOEMA-RNSGate-FULL/wiki)
 
 NOEMA RNSGate Full is the extended edition of the gateway that combines decentralized communication technologies in a single device with an easy-to-use web management interface. On top of everything in Lite, Full adds a network radar (the **Nodes** tab), deeper LoRa RF diagnostics, a built-in web terminal, and more flexible Reticulum interface control without hand-editing the config.
 

@@ -92,6 +92,18 @@ When adding an interface, every type the Reticulum Network Stack supports is ava
 
 The **↻** button reloads the interface list from the live config and refreshes live status from `rnstatus`.
 
+#### Connecting an RNode over Bluetooth
+
+For **RNodeInterface**, the Port field has a **USB / TCP** and **Bluetooth** toggle above it. Switching to Bluetooth swaps the field for a small pairing panel:
+
+1. Plug the RNode in over USB — this is only needed for the one-time pairing handshake.
+2. Pick its serial port from the dropdown.
+3. Click **Pair via Bluetooth**.
+
+Pairing is fully automated: the RNode's BLE passkey window is open for only a couple of seconds, far too short to relay by hand, so the dashboard runs a BlueZ agent that captures the PIN from the device's serial output and answers the pairing request itself, in-process. Once it succeeds, the Port field is filled in automatically with `ble://<mac>` — the RNode can then be unplugged from USB and keeps working wirelessly.
+
+Requires an RNode firmware/board that exposes real BLE, not just Classic Bluetooth — some boards (e.g. LILYGO LoRa32 V2.1) only support the latter and won't pair this way.
+
 ### File locations
 
 ```

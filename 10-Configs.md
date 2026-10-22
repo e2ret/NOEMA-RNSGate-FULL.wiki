@@ -104,6 +104,10 @@ Pairing is fully automated: the RNode's BLE passkey window is open for only a co
 
 Requires an RNode firmware/board that exposes real BLE, not just Classic Bluetooth — some boards (e.g. LILYGO LoRa32 V2.1) only support the latter and won't pair this way.
 
+**You don't need to know which board is which.** If several RNodes are already known to the gateway, it picks the one that is plugged in and closest, and if the gateway still holds an old pairing for it, that old pairing is removed and made again from scratch. Pairing the same board a second time is therefore safe. This needs version 1.1.9 or newer.
+
+**If pairing fails:** make sure the RNode's own Bluetooth is not connected to a phone or another device, run `sudo systemctl restart bluetooth` on the gateway and try again. Every step of the last attempt is written to `/tmp/ble_autopair.log` (`cat /tmp/ble_autopair.log`).
+
 ### File locations
 
 ```

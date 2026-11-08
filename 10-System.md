@@ -259,6 +259,8 @@ Settings of the globe on the [[Services|01 Services]] page.
   - **Choose file…**: upload a file yourself — a `.mmdb` / `.mmdb.gz`, or an `ipcity.bin` (the format of the Noema Snitch database). It is checked and unpacked on the gateway. The same button replaces an installed database with a newer file.
 - The Python package `maxminddb` is needed for `.mmdb` files (installed by `install.sh`; not needed with `ipcity.bin`).
 
+**What `ipcity.bin` is.** A compact version of the same free database, **DB-IP City Lite** (CC BY 4.0, [db-ip.com](https://db-ip.com/db/download/ip-to-city-lite)), in the format used by Noema Snitch. It is smaller and loads without extra packages. It is **not part of the GitHub repository** (it is too large), so it is never installed together with the dashboard: either press **Download** (the dashboard fetches the original database itself) or, if you already have the file, install it once with **Choose file…** on this tab. The database is stored on the gateway; nothing is looked up online, so no IP address leaves the gateway. A new database is published every month; replace it the same way whenever you like, the globe works with any version.
+
 ### Versions
 
 Table of installed and latest component versions:

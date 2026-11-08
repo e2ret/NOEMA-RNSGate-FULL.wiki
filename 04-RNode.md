@@ -1,6 +1,6 @@
 # RNode — LoRa interface
 
-<img width="800" alt="rnode" src="https://github.com/user-attachments/assets/65f82311-40a5-4350-a488-b12124b289d6" />
+<!--<img width="800" alt="rnode" src="https://github.com/user-attachments/assets/65f82311-40a5-4350-a488-b12124b289d6" />-->
 
 
 The **RNODE** tab shows telemetry from the connected LoRa device (RNode) and lets you configure the radio channel parameters. Full can run **multiple RNode devices** at once and adds deeper RF diagnostics that aren't in Lite: a raw packet log, automatic interference detection, and extra charts.

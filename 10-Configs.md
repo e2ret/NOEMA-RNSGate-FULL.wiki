@@ -1,6 +1,6 @@
 # Configs — Configuration file editor
 
-<img width="800" alt="configs" src="https://github.com/user-attachments/assets/7dcc1943-4596-4a73-8539-39ec3b502cbf" />
+<!-- <img width="800" alt="configs" src="https://github.com/user-attachments/assets/7dcc1943-4596-4a73-8539-39ec3b502cbf" />-->
 
 
 The **CONFIGS** tab lets you edit all the gateway's configuration files right in the browser, no SSH required.
@@ -53,12 +53,33 @@ The right half of the tab is the **RNS Interfaces** panel. This is the most visi
 
 The top pill toggles packet transit for the whole node (`enable_transport`). The dot shows the current value from the config; the **ON / OFF** button saves the change immediately.
 
+#### Interface profiles
+
+A **profile** is a named set of interfaces that are on together. Applying it turns those interfaces on and **every other one off**, so a dozen switches become one click. Two examples are made on first use from the current state: **Дом** (everything that is on now) and **Поход** (only the radio, for a hike without internet). You can create (**+ New**), change and delete your own profiles; the active one has a dot.
+
+Click a profile to see what will change (which interfaces go on and off); nothing is written until you press **Apply** and confirm. Only the `enabled` lines of the affected interfaces change, the rest of the config stays as it is, and a backup copy `config.bak-profile-…` is written first. Then restart the dashboard (the page offers a button).
+
+#### Discovered interfaces
+
+Reticulum 1.6 and newer can learn the **public interfaces that other nodes announce** (TCP hubs, I2P, radio). The folded **Discovered interfaces** card lists them: type, address, hops, how long ago the node was heard, how far it is from the gateway (when the node announced its coordinates and you set your position in **System → Globe**) and whether it needs a network name / key.
+
+- **Search** by name or address, filter by type (**All / TCP / Tor / I2P / Radio**), **Only new** hides the ones already in your config, and the list can be sorted **by distance**, **by hops** or **by freshness**.
+- **Add** writes the interface into the config after a confirmation (a backup `config.bak-discovered-…` is written first); then restart the dashboard. The entry is built from checked values, never copied as text from the announcement.
+- Radio entries are shown for information only: a radio needs your own device.
+- If discovery is off, the card has a button that writes `discover_interfaces = yes` to the config (also with a backup). The list fills slowly: announcements arrive over hours.
+
+Nothing is connected or announced by itself.
+
+#### Grouping of the interface list
+
+The interface cards are grouped: **local** (for example *Default Interface*) first, then **radio** (RNode and similar), then **network** (TCP, Backbone, I2P). Switched-off interfaces of a group are folded into one line that you can open.
+
 #### Interface cards
 
 Each interface is shown as a card with:
 
 - **Type icon** — AutoInterface, TCPClient/Server, RNode, I2P, etc.
-- **Status dot** — green (Up), red (Down), amber (OFF · LIVE — disabled in config but still running, restart needed), gray (disabled)
+- **Status dot** — bright blue (Up), white (Down), pale ice blue with an **OFF · LIVE** tag (disabled in config but still running, restart needed), dim (disabled). The whole dashboard uses one blue tone, so the states differ by brightness
 - **Name** and **type** in monospace, plus live metrics if available (bitrate, ↑TX, ↓RX, peers, noise floor, airtime)
 - Three action buttons:
   - **Power** — toggle `enabled = yes/no` and save to config
@@ -67,7 +88,7 @@ Each interface is shown as a card with:
 
 #### Pending-restart banner
 
-If the saved config differs from what the running Reticulum instance has loaded (e.g. you toggled an interface), an amber banner appears:
+If the saved config differs from what the running Reticulum instance has loaded (e.g. you toggled an interface), a banner appears at the top of the panel:
 
 > Config differs from the running instance — restart to apply
 

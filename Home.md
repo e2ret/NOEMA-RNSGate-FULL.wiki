@@ -1,6 +1,6 @@
 # NOEMA RNSGate Full — Documentation
 
-[![Translate](https://img.shields.io/badge/Translate-To_Your_Language-red)](https://translate.google.com/translate?sl=auto&u=https://github.com/e2ret/NOEMA-RNSGate-FULL/wiki)
+[![Translate](https://img.shields.io/badge/Translate-To_Your_Language-red)](https://translate.google.com/translate?sl=auto&u=https://github.com/e2ret/NOEMA-RNSGate-FULL)
 
 NOEMA RNSGate Full is the extended edition of the gateway that combines decentralized communication technologies in a single device with an easy-to-use web management interface. On top of everything in Lite, Full adds a network radar (the **Nodes** tab), deeper LoRa RF diagnostics, a built-in web terminal, and more flexible Reticulum interface control without hand-editing the config.
 
@@ -8,8 +8,8 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 
 | Page | Description |
 |------|--------------|
-| [[01 Services]] | Service management |
-| [[02 Addresses]] | All gateway addresses |
+| [[01 Services]] | The main page: metrics, globe of links, services and addresses |
+| [[02 Addresses]] | What each gateway address is for (shown on the Services page) |
 | [[03 RNode]] | LoRa telemetry, RF activity, interference |
 | [[04 SDR]] | RTL-SDR spectrum waterfall & LoRa packet detection |
 | [[05 Nodes]] | Radar of visible Reticulum network nodes |
@@ -19,6 +19,10 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 | [[09 Chat]] | Built-in P2P chat |
 | [[10 Configs]] | Configuration file editor |
 | [[11 System]] | Backup, updates, reset |
+
+### Interface
+
+The dashboard has a **left sidebar** with the pages in four groups (Monitoring, Network, Messaging, System); on a phone it slides in with the ☰ button. The main page shows system metrics, a **globe** of the gateway's network links, the services with their addresses and a diagram of the Reticulum stack. The whole interface uses one cyan-blue tone (from white to dark navy), with no other colours. Details are on the [[01 Services]] page.
 
 ### How Full differs from Lite
 
@@ -32,6 +36,12 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 | Built-in web terminal (a real shell in the browser) on the Logs tab | — | ✅ |
 | Dashboard polling frequency setting (Fast/Normal/Slow) for weak hardware | — | ✅ |
 | **SDR** tab — RTL-SDR spectrum waterfall and real LoRa packet detection (Meshtastic/MeshCore, SF/BW/CR/level/SNR/CRC per packet) | — | ✅ |
+| **Globe** of the gateway's TCP / Backbone links on the main page (offline GeoIP, nothing leaves the gateway) | — | ✅ |
+| **Nodes** filters by hops and by origin (📡 radio / 🌐 TCP), RSSI / SNR of nodes heard over LoRa | — | ✅ |
+| **Interface diagnostics** — a ⚠ button next to the IP explains offline interfaces, flapping hubs and too many restarts in plain words | — | ✅ |
+| **Interface profiles** — named sets of interfaces switched on together (home / hike), one click, config backed up first | — | ✅ |
+| **Discovered interfaces** — public hubs and radios that other nodes announce (RNS 1.6+), with search, filters, distance and one-click Add | — | ✅ |
+| **Path request / probe** for any node address from the Nodes tab | — | ✅ |
 | `rnsd` as a separate systemd service | ✅ separate service | Reticulum runs inside the dashboard process — there's no separate `rnsd` service |
 
 ### Home Assistant integration

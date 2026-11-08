@@ -21,7 +21,7 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 
 ### Interface
 
-The dashboard has a **left sidebar** with the pages in four groups (Monitoring, Network, Messaging, System); on a phone it slides in with the ☰ button. The main page shows system metrics, a **globe** of the gateway's network links, the services with their addresses and a diagram of the Reticulum stack. The whole interface uses one cyan-blue tone (from white to dark navy), with no other colours. Details are on the [[01 Services]] page.
+The dashboard has a **left sidebar** with the pages in four groups (Monitoring, Network, Messaging, System); on a phone it slides in with the ☰ button. The main page shows system metrics, a **globe** of the gateway's network links, the services with their addresses and a diagram of the Reticulum stack. The whole interface uses one cyan-blue tone (from white to dark navy), with no other colours. Details are on the [[Services|01 Services]] page.
 
 ### How Full differs from Lite
 

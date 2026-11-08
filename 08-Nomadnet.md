@@ -11,7 +11,7 @@ Nomadnet is a decentralized information network built on top of Reticulum. Think
 
 ### Node name
 
-Every Nomadnet node can have a display name — visible to other nodes on the network in the announce stream, instead of a bare hex address (and it's what shows up in the node table on the [[Nodes]] tab too). If you run several gateways (say, one at home and one at a cabin), give each a distinct name so you can tell them apart.
+Every Nomadnet node can have a display name — visible to other nodes on the network in the announce stream, instead of a bare hex address (and it's what shows up in the node table on the [[02 Nodes|Nodes]] tab too). If you run several gateways (say, one at home and one at a cabin), give each a distinct name so you can tell them apart.
 
 Set it right in this tab: the **Node name** field above the page list. Enter a name → click **Save** → the nomadnet service restarts and announces the new name on the network.
 
@@ -19,7 +19,7 @@ During installation (`install.sh`), a node name is also requested — it default
 
 ### PAGES — Page editor
 
-The gateway automatically publishes an info page. Its address is available in the [[Addresses]] tab → Nomadnet Node.
+The gateway automatically publishes an info page. Its address is shown on the [[01 Services#services-and-addresses|Services]] page, under the Nomadnet service.
 
 #### Editing
 
@@ -95,7 +95,7 @@ The script replaces the content between the markers with current data. Set the s
 
 ### rBrowser
 
-A built-in Nomadnet browser for viewing other nodes' pages. The same rBrowser is what the [[Nodes]] tab uses to jump straight to a discovered Nomadnet node's page.
+A built-in Nomadnet browser for viewing other nodes' pages. The same rBrowser is what the [[02 Nodes|Nodes]] tab uses to jump straight to a discovered Nomadnet node's page.
 
 - **OPEN RBROWSER** button — opens the browser
 - **NOMADNET CHAT** button — opens the IRC chat in rBrowser
@@ -104,7 +104,7 @@ A built-in Nomadnet browser for viewing other nodes' pages. The same rBrowser is
 
 An IRC-like chat available to all Reticulum network users via the Nomadnet browser.
 
-Chat address: [[Addresses]] → Nomadnet Chat
+Chat address: on the [[01 Services#services-and-addresses|Services]] page, under the Nomadnet service
 
 Chat commands:
 

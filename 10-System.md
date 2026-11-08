@@ -9,7 +9,7 @@ The **SYSTEM** tab contains maintenance tools, component updates, access control
 
 The page has its own tabs on the left (on a phone: a row of buttons above the content): **Operations** (Quick Commands, Maintenance, System, Backup & Restore), **Versions**, **Chat & Access** (Chat Settings, Access Control, Local AI), **Telegram** and **Globe**.
 
-> ℹ️ **Architectural difference from Lite.** In Full, the dashboard keeps the Reticulum (RNS) stack directly inside its own process — there's no separate `rnsd` systemd service (see [[Services]]). Commands and settings on this page are still labeled "RNSD" / "rnsd" for consistency with Lite, but they actually control the Reticulum stack running inside `noema_lxmf_bridge`, not a standalone service.
+> ℹ️ **Architectural difference from Lite.** In Full, the dashboard keeps the Reticulum (RNS) stack directly inside its own process — there's no separate `rnsd` systemd service (see [[01 Services|Services]]). Commands and settings on this page are still labeled "RNSD" / "rnsd" for consistency with Lite, but they actually control the Reticulum stack running inside `noema_lxmf_bridge`, not a standalone service.
 
 ### Quick Commands
 
@@ -26,7 +26,7 @@ Run commands without SSH:
 | **CLEAN LOGS** | Clear system logs |
 | **⬆ UPDATE NOEMA** | Update the gateway from GitHub and restart services |
 
-> ℹ️ For commands with interactive or long-running output, the built-in terminal on the [[Logs]] tab is more convenient — Quick Commands are meant for short one-shot commands with a single burst of output.
+> ℹ️ For commands with interactive or long-running output, the built-in terminal on the [[03 Logs|Logs]] tab is more convenient — Quick Commands are meant for short one-shot commands with a single burst of output.
 
 #### Update NOEMA
 
@@ -48,7 +48,7 @@ cd /root/NOEMA-RNSGate-FULL && git fetch origin && git reset --hard origin/main
 systemctl restart dashboard noema_lxmf_bridge
 ```
 
-This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services. You can also run this from the built-in terminal on the [[Logs]] tab if the dashboard itself opens but you need to run the command by hand.
+This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services. You can also run this from the built-in terminal on the [[03 Logs|Logs]] tab if the dashboard itself opens but you need to run the command by hand.
 
 > ⚠️ **Don't edit project files manually over SSH** (`install.sh`, `app.py`, `index.html`, etc.) — git doesn't track such edits as a commit, and the next auto-update will fail with `Your local changes... would be overwritten by merge`, aborting the update. If you edited something manually for testing, either revert it (`git checkout -- filename`) or accept that it'll be overwritten by the command above on the next update.
 
@@ -231,7 +231,7 @@ The gateway can send Telegram notifications when it receives incoming messages.
 | **data** | chat_history, chat_contacts, chat_files, monitored_nodes, node_tracker.json (Node Tracker node list) |
 | **Globe** | `netmap.json` (gateway position) |
 
-> ℹ️ **monitored_nodes** is the accumulated node list shown on the [[Nodes]] tab. It's part of the backup, so the node radar doesn't start from a blank slate after a restore.
+> ℹ️ **monitored_nodes** is the accumulated node list shown on the [[02 Nodes|Nodes]] tab. It's part of the backup, so the node radar doesn't start from a blank slate after a restore.
 
 
 #### Creating a backup
@@ -251,7 +251,7 @@ After restoring, all gateway addresses (including LXMF Bridge), chat history, wh
 
 ### Globe
 
-Settings of the globe on the [[Services]] page.
+Settings of the globe on the [[01 Services|Services]] page.
 
 - **Gateway position** — latitude and longitude of your gateway (or pick the point on the globe). It is the point the arcs start from. It is stored in `dashboard/netmap.json` and included in backup/restore.
 - **GeoIP database** — the offline database that turns the IP addresses of your TCP interfaces into places. No IP address is ever looked up online. Two ways to install it:
@@ -275,7 +275,7 @@ Table of installed and latest component versions:
 
 If an update is available — an **UPDATE** button appears. If a component is missing — **INSTALL**. Updates run without SSH.
 
-> ⚠️ **UPDATE applies at once, without asking again**, and a new major version of RNS can change how Reticulum stores its data (RNS 1.6 moves the path table to a database, and the change cannot be undone). Make a backup first (see [[System#backup--restore|Backup & Restore]]) and update one component at a time.
+> ⚠️ **UPDATE applies at once, without asking again**, and a new major version of RNS can change how Reticulum stores its data (RNS 1.6 moves the path table to a database, and the change cannot be undone). Make a backup first (see [[10 System#backup--restore|Backup & Restore]]) and update one component at a time.
 
 ### Troubleshooting
 
@@ -284,7 +284,7 @@ If an update is available — an **UPDATE** button appears. If a component is mi
 | LoRa not detected | Quick Commands → PORTS, check the USB cable |
 | MQTT BROKER: ERR | Check the broker IP in Configs, login, password |
 | Service crashed | Logs → pick the service, or the built-in terminal: `journalctl -u service_name -n 50` |
-| No route to contact | Quick Commands → RESTART DASHBOARD, wait 30–60 sec; check network visibility on the [[Nodes]] tab |
+| No route to contact | Quick Commands → RESTART DASHBOARD, wait 30–60 sec; check network visibility on the [[02 Nodes|Nodes]] tab |
 | Dashboard won't open | `systemctl restart dashboard` over SSH (the built-in terminal isn't reachable in this case, since the dashboard itself isn't responding) |
 | I2P unstable | Normal for the first 5–10 minutes after startup |
 | Forgot the gateway's IP | Check your router's client list, or `ping noema.local` |

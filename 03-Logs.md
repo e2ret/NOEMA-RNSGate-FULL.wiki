@@ -14,7 +14,7 @@ The **LOGS** tab shows system service logs without needing SSH. In Full it's spl
 | **Auto** | Auto-refresh every 3 seconds |
 | **Clear view** | Clear the display (the log on disk is not deleted) |
 
-> ℹ️ The **rnsd** entry stays in the list for viewing historical/system Reticulum logs, even though in Full the Reticulum stack itself runs inside the `noema_lxmf_bridge` process rather than as a separate service (see [[Services]]). Look for the main Reticulum activity in the **noema_lxmf_bridge** logs.
+> ℹ️ The **rnsd** entry stays in the list for viewing historical/system Reticulum logs, even though in Full the Reticulum stack itself runs inside the `noema_lxmf_bridge` process rather than as a separate service (see [[01 Services|Services]]). Look for the main Reticulum activity in the **noema_lxmf_bridge** logs.
 
 #### What to look at
 
@@ -43,8 +43,8 @@ The center column is a full terminal (built on xterm.js), connected to the devic
 
 Typical uses for the terminal:
 - Quick `journalctl`, `systemctl status`, `df -h` checks without switching to an SSH client
-- One-off debugging of a [[Nomadnet]] script right on the spot
-- Manual config file operations not covered by the [[Configs]] tab
+- One-off debugging of a [[08 Nomadnet|Nomadnet]] script right on the spot
+- Manual config file operations not covered by the [[09 Configs|Configs]] tab
 
 ### LXMF Messages
 

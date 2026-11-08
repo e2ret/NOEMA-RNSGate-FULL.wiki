@@ -7,7 +7,7 @@ The **RNODE** tab shows telemetry from the connected LoRa device (RNode) and let
 
 ### Multiple RNodes
 
-If more than one RNode board is connected to the gateway (or several are configured in [[Configs]]), tabs appear above the telemetry — one per `RNodeInterface`. The dot next to the name shows its status (🟢 online / 🔴 offline). Clicking a tab switches all charts and metrics below to that device.
+If more than one RNode board is connected to the gateway (or several are configured in [[09 Configs|Configs]]), tabs appear above the telemetry — one per `RNodeInterface`. The dot next to the name shows its status (🟢 online / 🔴 offline). Clicking a tab switches all charts and metrics below to that device.
 
 ### Telemetry
 
@@ -21,7 +21,7 @@ If more than one RNode board is connected to the gateway (or several are configu
 | **CPU Temp** | Chip temperature (if the board reports it, e.g. Heltec ESP32) |
 | **Battery** | Built-in battery charge, with a 🔌 icon while charging (if the board reports it) |
 
-Charts refresh every 10 seconds (or slower — see [[System#dashboard-polling-frequency|polling frequency]]). Clicking any chart's title (Airtime, Noise, RSSI, SNR) opens a popup explaining the metric:
+Charts refresh every 10 seconds (or slower — see [[10 System#dashboard-polling-frequency|polling frequency]]). Clicking any chart's title (Airtime, Noise, RSSI, SNR) opens a popup explaining the metric:
 
 - **Airtime % (15s)** — channel occupancy over the last 15 seconds. A LoRa packet at SF9/BW125kHz takes about 0.5–1 second, so a single packet shows up as roughly 3–7% airtime. High airtime means the channel is busy — more collisions.
 - **Noise Floor (dBm)** — background noise, measured constantly, even without packets. −100 to −112 dBm is a very clean channel. Rising noise (e.g. −90 dBm) means interference from other devices.
@@ -79,7 +79,7 @@ rnodeconf /dev/ttyACM0 --wifi sta --ssid NETWORK_NAME --psk PASSWORD
 
 After setup, disconnect USB and power it from a charger. RNode will connect to Wi-Fi. Find its IP in your router's client list.
 
-In the Reticulum config ([[Configs]]), add the interface:
+In the Reticulum config ([[09 Configs|Configs]]), add the interface:
 
 ```ini
 [[RNode-WiFi]]
@@ -132,4 +132,4 @@ Maximum depends on the chip and local regulations. For SX1262, typically 17–22
 - **RSSI < -120 dBm** — weak signal, needs an antenna with better gain or positioning
 - **RF Activity is empty even though a transmitter nearby is active** — check that frequency/bandwidth/SF match the other side, and check the antenna's physical connection
 
-> ℹ️ RNode only tells you about traffic on its own configured channel. To passively scan a wider range, or to detect Meshtastic/MeshCore LoRa traffic that isn't part of your Reticulum network at all, see the [[SDR]] tab (needs a separate RTL-SDR dongle).
+> ℹ️ RNode only tells you about traffic on its own configured channel. To passively scan a wider range, or to detect Meshtastic/MeshCore LoRa traffic that isn't part of your Reticulum network at all, see the [[06 SDR|SDR]] tab (needs a separate RTL-SDR dongle).

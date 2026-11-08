@@ -7,7 +7,7 @@ The **CHAT** tab is the gateway's direct LXMF chat. It lets you message any LXMF
 
 ### Your address
 
-Shown at the bottom of the left panel. Matches the **NOEMA Chat** address on the [[01 Services#services-and-addresses|Services]] page. Share it with whoever you want to start chatting with.
+Shown at the bottom of the left panel. Matches the **NOEMA Chat** address on the [[Services|01 Services#services-and-addresses]] page. Share it with whoever you want to start chatting with.
 
 ### Display name
 
@@ -54,7 +54,7 @@ When a new message arrives:
 
 #### Sound settings
 
-In [[10 System|System]] → **Chat Settings**:
+In [[System|10 System]] → **Chat Settings**:
 
 | Setting | Description |
 |---------|-------------|
@@ -66,7 +66,7 @@ Settings are saved in the browser's localStorage.
 
 ### History management
 
-In [[10 System|System]] → **Chat Settings**:
+In [[System|10 System]] → **Chat Settings**:
 - **Save limits** — set storage limits (message count, file size)
 - **Clean files now** — delete attachment files over the limit
 - **Clear all history** — completely clear history and files for all chats
@@ -82,4 +82,4 @@ On screens ≤600px, chat runs in a single-pane mode:
 
 ### Backup
 
-Chat history, contacts, and files are part of the general Backup ([[10 System#backup--restore|Backup & Restore]]). Restoring from an archive fully restores the conversation history.
+Chat history, contacts, and files are part of the general Backup ([[Backup & Restore|10 System#backup--restore]]). Restoring from an archive fully restores the conversation history.

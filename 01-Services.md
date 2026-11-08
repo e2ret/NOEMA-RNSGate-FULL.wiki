@@ -25,7 +25,7 @@ On a wide window (about 1300 px and more) the page has three columns: **globe | 
 
 ### System metrics
 
-The row at the top shows key metrics (refreshed every 10 seconds, or slower — see [[10 System#dashboard-polling-frequency|polling frequency]]):
+The row at the top shows key metrics (refreshed every 10 seconds, or slower — see [[polling frequency|10 System#dashboard-polling-frequency]]):
 
 | Metric | Description | Normal / warning / error |
 |--------|--------------|-------|
@@ -42,7 +42,7 @@ The row at the top shows key metrics (refreshed every 10 seconds, or slower — 
 The globe shows **where the gateway's Reticulum links lead**: an arc from the gateway to every TCP / Backbone client interface from the Reticulum config. Bright arcs with moving pulses are interfaces that are up, dashed ones are down or have no link. The legend in the corner: *Connected / No link / Gateway*.
 
 - Drag to rotate, mouse wheel (or the buttons) to zoom, click a marker to focus it. The globe turns slowly on its own when you leave it alone.
-- Positions come from an **offline GeoIP database** — no IP address ever leaves the gateway. Install the database once in **System → Globe** (see [[10 System#globe|System → Globe]]).
+- Positions come from an **offline GeoIP database** — no IP address ever leaves the gateway. Install the database once in **System → Globe** (see [[System → Globe|10 System#globe]]).
 - The gateway's own point is set in the same place.
 - Interfaces without an IP address (RNode over LoRa, I2P) and clients connected to your own TCP server are not shown. The globe is view-only: it never blocks or changes anything.
 
@@ -56,7 +56,7 @@ The globe shows **where the gateway's Reticulum links lead**: an arc from the ga
 | **nomadnet** | Nomadnet node. Page publishing |
 | **rbrowser** | Built-in Nomadnet browser |
 
-> ℹ️ **Difference from Lite:** in Full, the dashboard keeps the Reticulum (RNS) stack directly inside its own process — there's no separate `rnsd` systemd service. The Reticulum network itself works exactly the same way: interfaces, routing and topology are visible on the [[02 Nodes|Nodes]] page as usual.
+> ℹ️ **Difference from Lite:** in Full, the dashboard keeps the Reticulum (RNS) stack directly inside its own process — there's no separate `rnsd` systemd service. The Reticulum network itself works exactly the same way: interfaces, routing and topology are visible on the [[Nodes|02 Nodes]] page as usual.
 
 Each service has a status dot, an **ACTIVE / INACTIVE** badge and three buttons: ▶ **start**, ■ **stop**, ↺ **restart**.
 

@@ -61,7 +61,7 @@ What the integration provides:
 
 > ⚠️ This device is intended for technically capable users. Basic knowledge is required: Linux, TCP/IP, MQTT, general system administration. The project is distributed as-is, with no guarantee of functionality.
 
-> ⚠️ Full adds a full web terminal with root access to the device right from the dashboard's browser tab (see [[03 Logs|Logs]]). Great for diagnostics, but it raises the stakes of leaving the dashboard exposed to the internet unprotected — see [[03 Logs#built-in-terminal|Logs → Built-in terminal]].
+> ⚠️ Full adds a full web terminal with root access to the device right from the dashboard's browser tab (see [[Logs|03 Logs]]). Great for diagnostics, but it raises the stakes of leaving the dashboard exposed to the internet unprotected — see [[Logs → Built-in terminal|03 Logs#built-in-terminal]].
 
 ### Discussion
 

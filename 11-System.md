@@ -1,11 +1,13 @@
 # System — System and Maintenance
 
+<!-- screenshot of the old interface (replace with a new one):
 <img width="800" alt="system" src="https://github.com/user-attachments/assets/f0a4d400-50b5-4360-a0c1-9eb10223aa07" />
+-->
 
 
 The **SYSTEM** tab contains maintenance tools, component updates, access control, and backup management.
 
-The tab is split into two columns: left — actions and maintenance (Quick Commands, Maintenance, System), right — settings (Chat Settings, Access Control, Telegram, Backup & Restore, Versions).
+The page has its own tabs on the left (on a phone: a row of buttons above the content): **Operations** (Quick Commands, Maintenance, System, Backup & Restore), **Versions**, **Chat & Access** (Chat Settings, Access Control, Local AI), **Telegram** and **Globe**.
 
 > ℹ️ **Architectural difference from Lite.** In Full, the dashboard keeps the Reticulum (RNS) stack directly inside its own process — there's no separate `rnsd` systemd service (see [[Services]]). Commands and settings on this page are still labeled "RNSD" / "rnsd" for consistency with Lite, but they actually control the Reticulum stack running inside `noema_lxmf_bridge`, not a standalone service.
 
@@ -227,6 +229,7 @@ The gateway can send Telegram notifications when it receives incoming messages.
 | **pages** | All Nomadnet .mu files |
 | **scripts** | All .py and .sh scripts |
 | **data** | chat_history, chat_contacts, chat_files, monitored_nodes, node_tracker.json (Node Tracker node list) |
+| **Globe** | `netmap.json` (gateway position) |
 
 > ℹ️ **monitored_nodes** is the accumulated node list shown on the [[Nodes]] tab. It's part of the backup, so the node radar doesn't start from a blank slate after a restore.
 
@@ -246,6 +249,16 @@ After restoring, all gateway addresses (including LXMF Bridge), chat history, wh
 
 > ✅ Backup preserves all cryptographic keys, including the LXMF Bridge identity — gateway addresses stay the same after restoring.
 
+### Globe
+
+Settings of the globe on the [[Services]] page.
+
+- **Gateway position** — latitude and longitude of your gateway (or pick the point on the globe). It is the point the arcs start from. It is stored in `dashboard/netmap.json` and included in backup/restore.
+- **GeoIP database** — the offline database that turns the IP addresses of your TCP interfaces into places. No IP address is ever looked up online. Two ways to install it:
+  - **Download** (shown while no database is installed): DB-IP City Lite (CC BY 4.0) from db-ip.com, about 100 MB; the download resumes after a broken connection. On a slow link it can take long.
+  - **Choose file…**: upload a file yourself — a `.mmdb` / `.mmdb.gz`, or an `ipcity.bin` (the format of the Noema Snitch database). It is checked and unpacked on the gateway. The same button replaces an installed database with a newer file.
+- The Python package `maxminddb` is needed for `.mmdb` files (installed by `install.sh`; not needed with `ipcity.bin`).
+
 ### Versions
 
 Table of installed and latest component versions:
@@ -261,6 +274,8 @@ Table of installed and latest component versions:
 | Flask | Dashboard web framework |
 
 If an update is available — an **UPDATE** button appears. If a component is missing — **INSTALL**. Updates run without SSH.
+
+> ⚠️ **UPDATE applies at once, without asking again**, and a new major version of RNS can change how Reticulum stores its data (RNS 1.6 moves the path table to a database, and the change cannot be undone). Make a backup first (see [[System#backup--restore|Backup & Restore]]) and update one component at a time.
 
 ### Troubleshooting
 

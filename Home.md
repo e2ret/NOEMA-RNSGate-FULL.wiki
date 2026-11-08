@@ -9,13 +9,13 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 | Page | Description |
 |------|--------------|
 | [[01 Services]] | The main page: metrics, globe of links, services and addresses |
-| [[02 RNode]] | LoRa telemetry, RF activity, interference |
-| [[03 SDR]] | RTL-SDR spectrum waterfall & LoRa packet detection |
-| [[04 Nodes]] | Radar of visible Reticulum network nodes |
+| [[02 Nodes]] | Radar of visible Reticulum network nodes |
+| [[03 Logs]] | Service logs and the built-in terminal |
+| [[04 RNode]] | LoRa telemetry, RF activity, interference |
 | [[05 I2P]] | Anonymous network |
-| [[06 Nomadnet]] | Pages and scripts |
-| [[07 Logs]] | Service logs and the built-in terminal |
-| [[08 Chat]] | Built-in P2P chat |
+| [[06 SDR]] | RTL-SDR spectrum waterfall & LoRa packet detection |
+| [[07 Chat]] | Built-in P2P chat |
+| [[08 Nomadnet]] | Pages and scripts |
 | [[09 Configs]] | Configuration file editor |
 | [[10 System]] | Backup, updates, reset |
 

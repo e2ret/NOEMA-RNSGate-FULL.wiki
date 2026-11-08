@@ -1,6 +1,6 @@
 # Nomadnet — Pages and scripts
 
-<img width="800" alt="nomadnet" src="https://github.com/user-attachments/assets/de35aa03-8c9d-4559-97b1-c34a4950ab30" />
+<!--<img width="800" alt="nomadnet" src="https://github.com/user-attachments/assets/de35aa03-8c9d-4559-97b1-c34a4950ab30" />-->
 
 
 Nomadnet is a decentralized information network built on top of Reticulum. Think of it as the web without servers or DNS. Pages are written in **Micron** markup and addressed by the node's hash:

@@ -1,6 +1,6 @@
 # Logs — Service logs, built-in terminal, and LXMF Messages
 
-<img width="800" alt="logs" src="https://github.com/user-attachments/assets/cbdc837a-59e7-46b9-9009-2e40330b1300" />
+<!--<img width="800" alt="logs" src="https://github.com/user-attachments/assets/cbdc837a-59e7-46b9-9009-2e40330b1300" />-->
 
 
 The **LOGS** tab shows system service logs without needing SSH. In Full it's split into three columns: the log viewer on the left, a **full web terminal** in the center, and **LXMF Messages** on the right.

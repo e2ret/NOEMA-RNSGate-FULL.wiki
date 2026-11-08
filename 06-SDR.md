@@ -1,6 +1,6 @@
 # SDR — Spectrum & LoRa packet detection
 
-<img width="800" alt="sdr" src="https://github.com/user-attachments/assets/f8a96293-eed0-4d4e-bca0-f495e0def72f" />
+<!--<img width="800" alt="sdr" src="https://github.com/user-attachments/assets/f8a96293-eed0-4d4e-bca0-f495e0def72f" />-->
 
 The **SDR** tab is a feature that doesn't exist in Lite. It turns a cheap RTL-SDR USB dongle into a passive monitor for the RF environment around your gateway: a power-sweep waterfall, and — separately — real LoRa packet detection (Meshtastic, MeshCore, and other LoRa PHY traffic) via an actual PHY-layer demodulator, not just a signal-strength guess.
 

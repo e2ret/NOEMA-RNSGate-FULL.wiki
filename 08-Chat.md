@@ -54,7 +54,7 @@ When a new message arrives:
 
 #### Sound settings
 
-In [[System|10 System]] → **Chat Settings**:
+In [[System|11 System]] → **Chat Settings**:
 
 | Setting | Description |
 |---------|-------------|
@@ -66,7 +66,7 @@ Settings are saved in the browser's localStorage.
 
 ### History management
 
-In [[System|10 System]] → **Chat Settings**:
+In [[System|11 System]] → **Chat Settings**:
 - **Save limits** — set storage limits (message count, file size)
 - **Clean files now** — delete attachment files over the limit
 - **Clear all history** — completely clear history and files for all chats
@@ -82,4 +82,4 @@ On screens ≤600px, chat runs in a single-pane mode:
 
 ### Backup
 
-Chat history, contacts, and files are part of the general Backup ([[Backup & Restore|10 System#backup--restore]]). Restoring from an archive fully restores the conversation history.
+Chat history, contacts, and files are part of the general Backup ([[Backup & Restore|11 System#backup--restore]]). Restoring from an archive fully restores the conversation history.

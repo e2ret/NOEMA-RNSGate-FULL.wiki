@@ -10,15 +10,15 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 |------|--------------|
 | [[01 Services]] | The main page: metrics, globe of links, services and addresses |
 | [[02 Nodes]] | Radar of visible Reticulum network nodes |
-| [[03 Logs]] | Service logs and the built-in terminal |
-| [[04 RNode]] | LoRa telemetry, RF activity, interference |
-| [[05 I2P]] | Anonymous network |
-| [[06 SDR]] | RTL-SDR spectrum waterfall & LoRa packet detection |
-| [[07 Chat]] | Built-in P2P chat |
-| [[08 Nomadnet]] | Pages and scripts |
-| [[09 Configs]] | Configuration file editor |
-| [[10 System]] | Backup, updates, reset |
-| [[11 Wardrive]] | LoRa coverage map and NOEMA Beacon phone app |
+| [[03 Wardrive]] | LoRa coverage map and NOEMA Beacon phone app |
+| [[04 Logs]] | Service logs and the built-in terminal |
+| [[05 RNode]] | LoRa telemetry, RF activity, interference |
+| [[06 I2P]] | Anonymous network |
+| [[07 SDR]] | RTL-SDR spectrum waterfall & LoRa packet detection |
+| [[08 Chat]] | Built-in P2P chat |
+| [[09 Nomadnet]] | Pages and scripts |
+| [[10 Configs]] | Configuration file editor |
+| [[11 System]] | Backup, updates, reset |
 
 ### Interface
 
@@ -63,7 +63,7 @@ What the integration provides:
 
 > ⚠️ This device is intended for technically capable users. Basic knowledge is required: Linux, TCP/IP, MQTT, general system administration. The project is distributed as-is, with no guarantee of functionality.
 
-> ⚠️ Full adds a full web terminal with root access to the device right from the dashboard's browser tab (see [[Logs|03 Logs]]). Great for diagnostics, but it raises the stakes of leaving the dashboard exposed to the internet unprotected — see [[Logs → Built-in terminal|03 Logs#built-in-terminal]].
+> ⚠️ Full adds a full web terminal with root access to the device right from the dashboard's browser tab (see [[Logs|04 Logs]]). Great for diagnostics, but it raises the stakes of leaving the dashboard exposed to the internet unprotected — see [[Logs → Built-in terminal|04 Logs#built-in-terminal]].
 
 ### Discussion
 

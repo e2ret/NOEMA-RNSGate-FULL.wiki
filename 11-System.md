@@ -26,7 +26,7 @@ Run commands without SSH:
 | **CLEAN LOGS** | Clear system logs |
 | **⬆ UPDATE NOEMA** | Update the gateway from GitHub and restart services |
 
-> ℹ️ For commands with interactive or long-running output, the built-in terminal on the [[Logs|03 Logs]] tab is more convenient — Quick Commands are meant for short one-shot commands with a single burst of output.
+> ℹ️ For commands with interactive or long-running output, the built-in terminal on the [[Logs|04 Logs]] tab is more convenient — Quick Commands are meant for short one-shot commands with a single burst of output.
 
 #### Update NOEMA
 
@@ -48,7 +48,7 @@ cd /root/NOEMA-RNSGate-FULL && git fetch origin && git reset --hard origin/main
 systemctl restart dashboard noema_lxmf_bridge
 ```
 
-This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services. You can also run this from the built-in terminal on the [[Logs|03 Logs]] tab if the dashboard itself opens but you need to run the command by hand.
+This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services. You can also run this from the built-in terminal on the [[Logs|04 Logs]] tab if the dashboard itself opens but you need to run the command by hand.
 
 > ⚠️ **Don't edit project files manually over SSH** (`install.sh`, `app.py`, `index.html`, etc.) — git doesn't track such edits as a commit, and the next auto-update will fail with `Your local changes... would be overwritten by merge`, aborting the update. If you edited something manually for testing, either revert it (`git checkout -- filename`) or accept that it'll be overwritten by the command above on the next update.
 
@@ -277,7 +277,7 @@ Table of installed and latest component versions:
 
 If an update is available — an **UPDATE** button appears. If a component is missing — **INSTALL**. Updates run without SSH.
 
-> ⚠️ **UPDATE applies at once, without asking again**, and a new major version of RNS can change how Reticulum stores its data (RNS 1.6 moves the path table to a database, and the change cannot be undone). Make a backup first (see [[Backup & Restore|10 System#backup--restore]]) and update one component at a time.
+> ⚠️ **UPDATE applies at once, without asking again**, and a new major version of RNS can change how Reticulum stores its data (RNS 1.6 moves the path table to a database, and the change cannot be undone). Make a backup first (see [[Backup & Restore|11 System#backup--restore]]) and update one component at a time.
 
 ### Troubleshooting
 

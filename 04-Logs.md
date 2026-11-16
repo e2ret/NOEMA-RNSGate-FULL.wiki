@@ -43,8 +43,8 @@ The center column is a full terminal (built on xterm.js), connected to the devic
 
 Typical uses for the terminal:
 - Quick `journalctl`, `systemctl status`, `df -h` checks without switching to an SSH client
-- One-off debugging of a [[Nomadnet|08 Nomadnet]] script right on the spot
-- Manual config file operations not covered by the [[Configs|09 Configs]] tab
+- One-off debugging of a [[Nomadnet|09 Nomadnet]] script right on the spot
+- Manual config file operations not covered by the [[Configs|10 Configs]] tab
 
 ### LXMF Messages
 

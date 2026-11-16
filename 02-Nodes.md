@@ -67,7 +67,7 @@ Click a node's address (not a Nomadnet one) to open the **path window**: hops, t
 
 - Get a quick sense of how much of the Reticulum network the gateway can "see" — how many nodes are close (0–1 hop) versus reachable only through relays
 - Find a Nomadnet node's address without hunting for it manually — open it in rBrowser with one click
-- Check whether your own gateway is visible to others — if the list stays empty long after restarting services, there may be no path into the network (see [[Troubleshooting|10 System#troubleshooting]])
+- Check whether your own gateway is visible to others — if the list stays empty long after restarting services, there may be no path into the network (see [[Troubleshooting|11 System#troubleshooting]])
 - Gauge how many PropNode relays are nearby — that affects how reliably LXMF messages get delivered to recipients who are offline
 
 > ℹ️ The node list is built only from passively heard announces — the gateway never actively polls anyone. If a node hasn't announced itself in a while, it stays in the table with a stale **Last seen** value until you click **Clear**.

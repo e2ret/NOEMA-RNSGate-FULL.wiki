@@ -47,4 +47,4 @@ Map URL: `http://<gateway-ip>:5001` (also embedded in the dashboard). Database p
 
 ## Gateway marker
 
-The map marks **NOEMA Gateway** at the coordinates set in [[System → Globe|10 System#globe]] (`netmap.json`).
+The map marks **NOEMA Gateway** at the coordinates set in [[System → Globe|11 System#globe]] (`netmap.json`).

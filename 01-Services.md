@@ -12,10 +12,9 @@ Since v1.1.13 the round buttons at the top are replaced by a **left sidebar** wi
 
 | Group | Pages |
 |-------|-------|
-| Monitoring | Services, Nodes, Logs |
+| Monitoring | Services, Nodes, Wardrive map (see [[03 Wardrive]]), Logs |
 | Network | RNode, I2P, SDR |
 | Messaging | Chat, Nomadnet |
-| Apps | Wardrive map (see [[11 Wardrive]]) |
 | System | Configs, System |
 
 The top of the sidebar shows the logo, uptime, dashboard version, the clock and the gateway IP. The language switch (EN / RU) sits in the page header, next to the page title. On a phone the sidebar slides in from the left with the ☰ button.
@@ -26,7 +25,7 @@ On a wide window (about 1300 px and more) the page has three columns: **globe | 
 
 ### System metrics
 
-The row at the top shows key metrics (refreshed every 10 seconds, or slower — see [[polling frequency|10 System#dashboard-polling-frequency]]):
+The row at the top shows key metrics (refreshed every 10 seconds, or slower — see [[polling frequency|11 System#dashboard-polling-frequency]]):
 
 | Metric | Description | Normal / warning / error |
 |--------|--------------|-------|
@@ -43,7 +42,7 @@ The row at the top shows key metrics (refreshed every 10 seconds, or slower — 
 The globe shows **where the gateway's Reticulum links lead**: an arc from the gateway to every TCP / Backbone client interface from the Reticulum config. Bright arcs with moving pulses are interfaces that are up, dashed ones are down or have no link. The legend in the corner: *Connected / No link / Gateway*.
 
 - Drag to rotate, mouse wheel (or the buttons) to zoom, click a marker to focus it. The globe turns slowly on its own when you leave it alone.
-- Positions come from an **offline GeoIP database** — no IP address ever leaves the gateway. Install the database once in **System → Globe** (see [[System → Globe|10 System#globe]]).
+- Positions come from an **offline GeoIP database** — no IP address ever leaves the gateway. Install the database once in **System → Globe** (see [[System → Globe|11 System#globe]]).
 - The gateway's own point is set in the same place.
 - Interfaces without an IP address (RNode over LoRa, I2P) and clients connected to your own TCP server are not shown. The globe is view-only: it never blocks or changes anything.
 

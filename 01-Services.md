@@ -15,6 +15,7 @@ Since v1.1.13 the round buttons at the top are replaced by a **left sidebar** wi
 | Monitoring | Services, Nodes, Logs |
 | Network | RNode, I2P, SDR |
 | Messaging | Chat, Nomadnet |
+| Apps | Wardrive map (see [[11 Wardrive]]) |
 | System | Configs, System |
 
 The top of the sidebar shows the logo, uptime, dashboard version, the clock and the gateway IP. The language switch (EN / RU) sits in the page header, next to the page title. On a phone the sidebar slides in from the left with the ☰ button.

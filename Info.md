@@ -28,6 +28,8 @@ Typical characteristics:
 
 RNode is a device based on the SX1262/SX1276 chip that connects to the gateway via USB and becomes a LoRa interface for the Reticulum network. Through it, a smartphone with Sideband or MeshChat can join the Reticulum network without internet — just over radio. Full can have several RNode devices connected at once.
 
+With **NOEMA Beacon** on the phone and a BLE RNode, the same LoRa link can carry GPS coverage beacons. The gateway records RSSI/SNR and shows a heat map on the [[Wardrive|11 Wardrive]] tab.
+
 ### LXMF
 
 LXMF (Lightweight Extensible Message Format) is a messaging protocol built on top of Reticulum. Think of it as email, but decentralized and encrypted.

@@ -18,6 +18,7 @@ NOEMA RNSGate Full is the extended edition of the gateway that combines decentra
 | [[08 Nomadnet]] | Pages and scripts |
 | [[09 Configs]] | Configuration file editor |
 | [[10 System]] | Backup, updates, reset |
+| [[11 Wardrive]] | LoRa coverage map and NOEMA Beacon phone app |
 
 ### Interface
 
@@ -41,6 +42,7 @@ The dashboard has a **left sidebar** with the pages in four groups (Monitoring, 
 | **Interface profiles** — named sets of interfaces switched on together (home / hike), one click, config backed up first | — | ✅ |
 | **Discovered interfaces** — public hubs and radios that other nodes announce (RNS 1.6+), with search, filters, distance and one-click Add | — | ✅ |
 | **Path request / probe** for any node address from the Nodes tab | — | ✅ |
+| **Wardrive map** — live LoRa coverage heat from GPS beacons (NOEMA Beacon + RNode), beacon hash filter, signal colours | — | ✅ |
 | `rnsd` as a separate systemd service | ✅ separate service | Reticulum runs inside the dashboard process — there's no separate `rnsd` service |
 
 ### Home Assistant integration

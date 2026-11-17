@@ -9,7 +9,7 @@ The **LOGS** tab shows system service logs without needing SSH. In Full it's spl
 
 | Element | Description |
 |---------|-------------|
-| Service selector | noema_lxmf_bridge, rnsd, nomadnet, dashboard, rbrowser |
+| Service selector | dashboard, noema_lxmf_bridge, nomadnet, rbrowser, wardrive_bot, wardrive_map |
 | **↻ Refresh** | Manually refresh the log |
 | **Auto** | Auto-refresh every 3 seconds |
 | **Clear view** | Clear the display (the log on disk is not deleted) |

@@ -10,7 +10,7 @@ From **v1.1.18** the supported phone path is **NOEMA Beacon** (APK in the releas
 
 1. Install `noema-beacon.apk` and allow Bluetooth, location, and notifications.
 2. Close Sideband / Columba so the RNode is free.
-3. Open **RNode settings**, find the module, set frequency / bandwidth / SF / CR / power to match the gateway RNode.
+3. Open **RNode settings**, find the module, set frequency / bandwidth / SF / CR / power to match the gateway RNode. Beacon **0.1.5** (shipped with **v1.1.19**) accepts TX power from **0 to 30 dBm**.
 4. Choose **GPS** (satellites / fake GPS) or **Maps** (fused: GPS + Wi‑Fi + network).
 5. **Start**. Use **Send now** for an immediate beacon while running.
 6. Copy the **beacon hash** from the status panel.
@@ -48,3 +48,19 @@ Map URL: `http://<gateway-ip>:5001` (also embedded in the dashboard). Database p
 ## Gateway marker
 
 The map marks **NOEMA Gateway** at the coordinates set in [[System → Globe|11 System#globe]] (`netmap.json`).
+
+## Port
+
+Default map port is **5001** (`rbrowser` stays on **5000**). Nomadnet itself does not bind an HTTP port — if `wardrive_map` fails with “address already in use”, check who owns it:
+
+```bash
+ss -tlnp | grep -E ':5000|:5001|:8082'
+```
+
+To move the map (example: **8082**), edit `/etc/reticulum/wardrive_map.json` (`"port": 8082`), then:
+
+```bash
+sudo systemctl restart wardrive_map
+```
+
+The dashboard Wardrive tab reads that port from the config (reinstall does **not** overwrite an existing `wardrive_map.json`).

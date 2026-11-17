@@ -58,6 +58,30 @@ This is exactly what the Update NOEMA button does in the dashboard — brings th
 > git pull
 > ```
 
+### Support / error report
+
+**System → Support** builds a sanitized diagnostic zip (service journals, `systemctl` status, versions, ports, redacted configs — **no** identities or passwords).
+
+1. Describe what broke and optionally leave a contact.
+2. Press **Collect & download** — save the zip and share it yourself (chat, email, whatever works).
+
+### Uninstall (clean reinstall)
+
+There was no uninstall script in older releases. Current trees include `uninstall.sh` next to `install.sh`:
+
+```bash
+cd /root/NOEMA-RNSGate-FULL   # or wherever you cloned
+sudo bash uninstall.sh
+```
+
+Stops NOEMA services, removes systemd units, the install directory, `lxmf-tools`, rBrowser, `/etc/noema`, and wardrive configs/DB. **Keeps** Reticulum and Nomadnet identities so a reinstall can reuse them. Full wipe (new mesh identity):
+
+```bash
+sudo bash uninstall.sh --purge --yes
+```
+
+Then install again with `sudo bash install.sh`. System packages (`i2pd`, `bluez`, Python, …) are left in place.
+
 ### Maintenance
 
 | Setting | Description |

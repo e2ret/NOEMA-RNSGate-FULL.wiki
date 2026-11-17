@@ -21,6 +21,10 @@ The gateway does not need Sideband for this path. Sideband’s older wardrive pl
 
 On the Wardrive map tab, paste the phone’s beacon hash and press **Show**. The embedded map reloads with `?sender=…` so only that beacon’s points are drawn. **All** clears the filter.
 
+## Clear coverage database
+
+On the Wardrive map tab, **Clear DB** deletes every row in the local coverage SQLite database (`wardrive_bot.db`) after a confirmation prompt, then reloads the map. Beacon filtering (**Show** / **All**) is unchanged.
+
 ## Map colours and UI
 
 Heat and dots use RSSI intensity:

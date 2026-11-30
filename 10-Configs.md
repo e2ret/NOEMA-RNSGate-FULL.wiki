@@ -1,39 +1,28 @@
-# Configs — Configuration file editor
+# Configs: file editor and interfaces
 
-<!-- <img width="800" alt="configs" src="https://github.com/user-attachments/assets/7dcc1943-4596-4a73-8539-39ec3b502cbf" />-->
-
-
-The **CONFIGS** tab lets you edit all the gateway's configuration files right in the browser, no SSH required.
-
-The tab is split into two halves: the **text editor** on the left, and the **RNS Interfaces** panel on the right.
+Edit gateway configs in the browser. Left: text tabs. Right: **RNS Interfaces** cards (Full’s main Lite gap: toggles without hunting INI sections).
 
 ### Text editor
 
-Raw config text editor. Tabs:
-
 #### noema_lxmf_bridge
-
-The MQTT bridge config. Main parameters:
 
 ```ini
 [mqtt]
-host = 192.168.1.100    # your MQTT broker's IP
+host = 192.168.1.100
 port = 1883
-username = mqtt          # login
-password = yourpassword  # password
+username = mqtt
+password = yourpassword
 ```
 
-After clicking **SAVE**, the service restarts automatically. Connection status is shown in the metrics: **MQTT BROKER: OK**.
+**SAVE** restarts the bridge. Metrics show **MQTT BROKER: OK** when linked.
 
 #### nomadnet
 
-Nomadnet node configuration: name, description, storage settings.
+Name, description, storage.
 
 #### reticulum
 
-Reticulum network configuration: interfaces, LoRa parameters, TCP connections.
-
-Example of adding a TCP interface manually:
+Interfaces, LoRa, TCP. Manual TCP client example:
 
 ```ini
 [[Public Node]]
@@ -43,96 +32,75 @@ Example of adding a TCP interface manually:
   target_port = 4242
 ```
 
-After saving the reticulum config, a banner appears prompting a dashboard restart — changes take effect after the restart.
+After reticulum save, restart **dashboard** so the owned Reticulum instance reloads.
+
+Phone (**v1.1.21**): LXMF / Nomadnet / Reticulum tabs wrap like System.
 
 ### RNS Interfaces
 
-The right half of the tab is the **RNS Interfaces** panel. This is the most visible difference from Lite: you can manage interfaces without opening the text editor or hunting down the right config section by hand.
-
 #### enable_transport
 
-The top pill toggles packet transit for the whole node (`enable_transport`). The dot shows the current value from the config; the **ON / OFF** button saves the change immediately.
+Pill toggles whole-node transit. Dot = config value; ON/OFF writes immediately.
 
 #### Interface profiles
 
-A **profile** is a named set of interfaces that are on together. Applying it turns those interfaces on and **every other one off**, so a dozen switches become one click. Two examples are made on first use from the current state: **Дом** (everything that is on now) and **Поход** (only the radio, for a hike without internet). You can create (**+ New**), change and delete your own profiles; the active one has a dot.
+Named set of interfaces that should be on together. Apply turns those on and **all others off**. First use seeds **Дом** (current on set) and **Поход** (radio only). Create / edit / delete; active profile has a dot.
 
-Click a profile to see what will change (which interfaces go on and off); nothing is written until you press **Apply** and confirm. Only the `enabled` lines of the affected interfaces change, the rest of the config stays as it is, and a backup copy `config.bak-profile-…` is written first. Then restart the dashboard (the page offers a button).
+Preview on click; write only after **Apply** + confirm. Only `enabled` lines change; `config.bak-profile-…` first; then restart dashboard.
 
-#### Discovered interfaces
+#### Discovered interfaces (RNS 1.6+)
 
-Reticulum 1.6 and newer can learn the **public interfaces that other nodes announce** (TCP hubs, I2P, radio). The folded **Discovered interfaces** card lists them: type, address, hops, how long ago the node was heard, how far it is from the gateway (when the node announced its coordinates and you set your position in **System → Globe**) and whether it needs a network name / key.
+Public interfaces other nodes announce. Card: type, address, hops, age, distance (if both ends have coordinates via **System → Globe**), whether a network name/key is needed.
 
-- **Search** by name or address, filter by type (**All / TCP / Tor / I2P / Radio**), **Only new** hides the ones already in your config, and the list can be sorted **by distance**, **by hops** or **by freshness**.
-- **Add** writes the interface into the config after a confirmation (a backup `config.bak-discovered-…` is written first); then restart the dashboard. The entry is built from checked values, never copied as text from the announcement.
-- Radio entries are shown for information only: a radio needs your own device.
-- If discovery is off, the card has a button that writes `discover_interfaces = yes` to the config (also with a backup). The list fills slowly: announcements arrive over hours.
+- Search; type filter All / TCP / Tor / I2P / Radio; **Only new**; sort by distance / hops / freshness
+- **Add** writes a checked entry (backup `config.bak-discovered-…`); then restart dashboard
+- Radio rows are informational (you need local hardware)
+- If discovery is off, a button sets `discover_interfaces = yes` (with backup). List fills as announces arrive over hours
 
-Nothing is connected or announced by itself.
+Nothing auto-connects.
 
-#### Grouping of the interface list
+**v1.1.24:** Discovery control is icon-only; status dots kept.
 
-The interface cards are grouped: **local** (for example *Default Interface*) first, then **radio** (RNode and similar), then **network** (TCP, Backbone, I2P). Switched-off interfaces of a group are folded into one line that you can open.
+#### Grouping
 
-#### Interface cards
+Local → radio (RNode) → network (TCP, Backbone, I2P). Disabled cards in a group fold to one line.
 
-Each interface is shown as a card with:
+#### Cards
 
-- **Type icon** — AutoInterface, TCPClient/Server, RNode, I2P, etc.
-- **Status dot** — bright blue (Up), white (Down), pale ice blue with an **OFF · LIVE** tag (disabled in config but still running, restart needed), dim (disabled). The whole dashboard uses one blue tone, so the states differ by brightness
-- **Name** and **type** in monospace, plus live metrics if available (bitrate, ↑TX, ↓RX, peers, noise floor, airtime)
-- Three action buttons:
-  - **Power** — toggle `enabled = yes/no` and save to config
-  - **Edit** (pencil) — open an inline form to edit all parameters for that interface; click **← Back** to close
-  - **Delete** (trash) — remove the interface from the config
+- Type icon; status by brightness (Up / Down / OFF·LIVE / disabled)
+- Name, type, live metrics when present
+- **Power** (`enabled`), **Edit**, **Delete**
 
 #### Pending-restart banner
 
-If the saved config differs from what the running Reticulum instance has loaded (e.g. you toggled an interface), a banner appears at the top of the panel:
+Config ≠ running instance:
 
-> Config differs from the running instance — restart to apply
+> Config differs from the running instance; restart to apply
 
-Click **RESTART** to restart the dashboard (and the Reticulum stack inside it). The page reloads automatically once the service is back up.
+**RESTART** restarts dashboard (and Reticulum inside it); page reloads when up.
 
-#### Adding an interface
+#### Add interface
 
-Click **+ ADD** — an inline form opens above the interface list. Select the type, fill in the fields, click **ADD**. The new interface is saved to the config immediately.
+**+ ADD** → type → fields → **ADD**. Types include Auto, TCP client/server, Backbone, RNode, I2P, UDP, Serial. **↻** reloads from config + `rnstatus`.
 
-When adding an interface, every type the Reticulum Network Stack supports is available:
+#### Bluetooth RNode pair
 
-| Type | Purpose |
-|------|---------|
-| **AutoInterface** | Auto-discovery of nodes on the local network/Wi-Fi |
-| **TCPClientInterface** | Connect to a TCP server (a public node) |
-| **TCPServerInterface** | Accept incoming TCP connections |
-| **BackboneInterface** | High-performance TCP interface for backbone links |
-| **RNodeInterface** | LoRa radio via RNode |
-| **I2PInterface** | I2P anonymous network |
-| **UDPInterface** | UDP broadcast |
-| **SerialInterface** | Serial port |
+For **RNodeInterface**, Port can switch **USB/TCP** ↔ **Bluetooth**:
 
-The **↻** button reloads the interface list from the live config and refreshes live status from `rnstatus`.
+1. USB once for pairing
+2. Pick serial port
+3. **Pair via Bluetooth**
 
-#### Connecting an RNode over Bluetooth
+Dashboard BlueZ agent catches the short BLE PIN from serial and answers pairing. Port becomes `ble://&lt;mac&gt;`; USB can unplug afterward.
 
-For **RNodeInterface**, the Port field has a **USB / TCP** and **Bluetooth** toggle above it. Switching to Bluetooth swaps the field for a small pairing panel:
+Needs real BLE firmware (not Classic-only boards like some LILYGO V2.1). **v1.1.9+** auto-picks the plugged board and re-pairs cleanly if an old bond exists.
 
-1. Plug the RNode in over USB — this is only needed for the one-time pairing handshake.
-2. Pick its serial port from the dropdown.
-3. Click **Pair via Bluetooth**.
+Fail path: disconnect phone BLE from the RNode, `sudo systemctl restart bluetooth`, retry; log `/tmp/ble_autopair.log`.
 
-Pairing is fully automated: the RNode's BLE passkey window is open for only a couple of seconds, far too short to relay by hand, so the dashboard runs a BlueZ agent that captures the PIN from the device's serial output and answers the pairing request itself, in-process. Once it succeeds, the Port field is filled in automatically with `ble://<mac>` — the RNode can then be unplugged from USB and keeps working wirelessly.
-
-Requires an RNode firmware/board that exposes real BLE, not just Classic Bluetooth — some boards (e.g. LILYGO LoRa32 V2.1) only support the latter and won't pair this way.
-
-**You don't need to know which board is which.** If several RNodes are already known to the gateway, it picks the one that is plugged in and closest, and if the gateway still holds an old pairing for it, that old pairing is removed and made again from scratch. Pairing the same board a second time is therefore safe. This needs version 1.1.9 or newer.
-
-**If pairing fails:** make sure the RNode's own Bluetooth is not connected to a phone or another device, run `sudo systemctl restart bluetooth` on the gateway and try again. Every step of the last attempt is written to `/tmp/ble_autopair.log` (`cat /tmp/ble_autopair.log`).
-
-### File locations
+### Paths
 
 ```
-/etc/noema/bridge.cfg          — noema_lxmf_bridge config
-~/.reticulum/config            — Reticulum config
-~/.nomadnetwork/config         — Nomadnet config
+/etc/noema/bridge.cfg
+~/.reticulum/config
+~/.nomadnetwork/config
 ```

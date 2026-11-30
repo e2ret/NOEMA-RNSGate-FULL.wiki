@@ -1,43 +1,49 @@
 # Wardrive map
 
-The **Wardrive map** tab shows live LoRa coverage from GPS beacons heard by this gateway. The phone announces coordinates; the gateway measures RSSI/SNR on receive and stores points in SQLite. The map (port `5001`) draws a heat layer from that database.
+Live LoRa coverage from GPS beacons this gateway hears. The phone announces coordinates; the gateway records RSSI/SNR into SQLite; the map on port **5001** draws a heat layer.
 
-`wardrive_bot` attaches to the dashboard’s shared Reticulum instance. `wardrive_map` only reads the database — both services must be running for new points to appear.
+`wardrive_bot` attaches to the dashboard's shared Reticulum instance. `wardrive_map` only reads the DB. Both must be up for new points.
+
+From **wardrive_bot 0.2.0** (gateway **v1.1.20+**) the bot is **beacon-only**: listens for `wardrive.beacon` from NOEMA Beacon. LXMF chat/collector/probe/ping destinations from older builds are gone. Config is mainly `display_name` + `db_path`.
 
 ## Phone: NOEMA Beacon
 
-From **v1.1.18** the supported phone path is **NOEMA Beacon** (APK in the release under `noema-beacon/`). It talks to a BLE **RNode** and sends `wardrive.beacon` announces with GPS.
+Supported path from **v1.1.18**: APK under `noema-beacon/` in the release. BLE **RNode** + GPS beacons.
 
-1. Install `noema-beacon.apk` and allow Bluetooth, location, and notifications.
+1. Install `noema-beacon.apk`; allow Bluetooth, location, notifications.
 2. Close Sideband / Columba so the RNode is free.
-3. Open **RNode settings**, find the module, set frequency / bandwidth / SF / CR / power to match the gateway RNode. Beacon **0.1.5** (shipped with **v1.1.19**) accepts TX power from **0 to 30 dBm**.
-4. Choose **GPS** (satellites / fake GPS) or **Maps** (fused: GPS + Wi‑Fi + network).
-5. **Start**. Use **Send now** for an immediate beacon while running.
+3. **RNode settings**: match gateway frequency / BW / SF / CR / power. Beacon **0.1.5** (with **v1.1.19**) allows TX power **0-30 dBm**.
+4. **GPS** (satellites / fake GPS) or **Maps** (fused GPS + Wi-Fi + network).
+5. **Start**. **Send now** for one immediate beacon.
 6. Copy the **beacon hash** from the status panel.
 
-The gateway does not need Sideband for this path. Sideband’s older wardrive plugin is optional legacy tooling; NOEMA Beacon is the primary phone client.
+Sideband's older wardrive plugin is legacy. Beacon is the primary phone client.
 
 ## Dashboard filter
 
-On the Wardrive map tab, paste the phone’s beacon hash and press **Show**. The embedded map reloads with `?sender=…` so only that beacon’s points are drawn. **All** clears the filter.
+Paste the beacon hash → **Show**. Embedded map reloads with `?sender=…`. **All** clears the filter.
 
 ## Clear coverage database
 
-On the Wardrive map tab, **Clear DB** deletes every row in the local coverage SQLite database (`wardrive_bot.db`) after a confirmation prompt, then reloads the map. Beacon filtering (**Show** / **All**) is unchanged.
+**Clear DB** wipes `wardrive_bot.db` after confirm, then reloads the map. Show/All filter is unchanged.
 
 ## Map colours and UI
 
-Heat and dots use RSSI intensity:
-
 | Colour | Meaning |
 |--------|---------|
-| Red | Weak signal |
+| Red | Weak RSSI |
 | Yellow | Medium |
-| Green | Strong signal |
+| Green | Strong |
 
-Missing RSSI (RNode floor around −157 dBm) still paints a visible point.
+Missing RSSI (RNode floor near −157 dBm) still draws a point.
 
-The **beacon list** panel stays open on the right (time, coordinates, RSSI). Discovery is limited to **RNode** (plus Labels). Node List and Open file / Share are hidden in this build — live beacons and the heat layer are the focus.
+Beacon list on the right: time, coordinates, RSSI. Discovery limited to **RNode** (+ Labels). Node List / Open file / Share hidden; heat + live beacons are the focus.
+
+**v1.1.23+:** theme / size / tileset sit in a bottom bar, separate from OSM credit. Attribution is an **i** control; full OpenStreetMap text opens on tap (**v1.1.25** fixes the empty pill).
+
+**v1.1.20+:** with `basemap_provider: "osm"`, tileset dropdown Dark / Liberty / Light ([OpenFreeMap](https://openfreemap.org/), no API key) plus OSM raster. Choice in the browser; chrome theme is separate. **Signal Overlay** is on/off for gateway-heard heat (no uplink/downlink cycle).
+
+Phone (**v1.1.21**): full-width map; beacons as collapsible bottom bar; overlay top-right.
 
 ## Services and logs
 
@@ -47,24 +53,18 @@ journalctl -u wardrive_bot -b | grep 'Collector Destination'
 journalctl -u wardrive_map -b
 ```
 
-Map URL: `http://<gateway-ip>:5001` (also embedded in the dashboard). Database path defaults under `/etc/reticulum/` (see `wardrive_bot.json` / `wardrive_map.json`).
+Map: `http://<gateway-ip>:5001` (also embedded). DB path defaults under `/etc/reticulum/` (`wardrive_bot.json` / `wardrive_map.json`).
 
 ## Gateway marker
 
-The map marks **NOEMA Gateway** at the coordinates set in [[System → Globe|11 System#globe]] (`netmap.json`).
+**NOEMA Gateway** uses coordinates from [[System → Globe|11 System#globe]] (`netmap.json`).
 
 ## Port
 
-Default map port is **5001** (`rbrowser` stays on **5000**). Nomadnet itself does not bind an HTTP port — if `wardrive_map` fails with “address already in use”, check who owns it:
+Map default **5001**; rBrowser stays on **5000**. Nomadnet has no HTTP bind. If map fails with "address already in use":
 
 ```bash
 ss -tlnp | grep -E ':5000|:5001|:8082'
 ```
 
-To move the map (example: **8082**), edit `/etc/reticulum/wardrive_map.json` (`"port": 8082`), then:
-
-```bash
-sudo systemctl restart wardrive_map
-```
-
-The dashboard Wardrive tab reads that port from the config (reinstall does **not** overwrite an existing `wardrive_map.json`).
+Example move to **8082**: set `"port": 8082` in `/etc/reticulum/wardrive_map.json`, then `sudo systemctl restart wardrive_map`. Dashboard reads that port; reinstall does not overwrite an existing `wardrive_map.json`.

@@ -1,85 +1,74 @@
-# RNode — LoRa interface
+# RNode: LoRa interface
 
-<!--<img width="800" alt="rnode" src="https://github.com/user-attachments/assets/65f82311-40a5-4350-a488-b12124b289d6" />-->
+<!-- screenshot placeholder -->
 
-
-The **RNODE** tab shows telemetry from the connected LoRa device (RNode) and lets you configure the radio channel parameters. Full can run **multiple RNode devices** at once and adds deeper RF diagnostics that aren't in Lite: a raw packet log, automatic interference detection, and extra charts.
+Telemetry and channel settings for connected RNode boards. Full supports **multiple** RNodes plus RF Activity, Interference Events, and extra charts Lite lacks.
 
 ### Multiple RNodes
 
-If more than one RNode board is connected to the gateway (or several are configured in [[Configs|10 Configs]]), tabs appear above the telemetry — one per `RNodeInterface`. The dot next to the name shows its status (🟢 online / 🔴 offline). Clicking a tab switches all charts and metrics below to that device.
+One tab per `RNodeInterface` (🟢 online / 🔴 offline). Click a tab to bind charts and metrics to that board.
 
 ### Telemetry
 
-| Metric | Description |
-|--------|--------------|
-| **Airtime** | Percentage of channel time occupied by transmission |
-| **Noise Floor** | Noise level in dBm. Lower is better for antenna positioning |
-| **RSSI** | Received signal strength |
-| **SNR** | Signal-to-noise ratio |
-| **Mode** | RNode operating mode |
-| **CPU Temp** | Chip temperature (if the board reports it, e.g. Heltec ESP32) |
-| **Battery** | Built-in battery charge, with a 🔌 icon while charging (if the board reports it) |
+| Metric | Meaning |
+|--------|---------|
+| **Airtime** | Channel busy fraction from TX |
+| **Noise Floor** | dBm; lower is cleaner |
+| **RSSI** | Last packet receive level |
+| **SNR** | Signal vs noise |
+| **Mode** | RNode mode |
+| **CPU Temp** | Chip temp when reported (e.g. Heltec ESP32) |
+| **Battery** | Charge; 🔌 while charging when reported |
 
-Charts refresh every 10 seconds (or slower — see [[polling frequency|11 System#dashboard-polling-frequency]]). Clicking any chart's title (Airtime, Noise, RSSI, SNR) opens a popup explaining the metric:
+Charts about every 10 s (or slower; [[polling|11 System#dashboard-polling-frequency]]). Title click explains:
 
-- **Airtime % (15s)** — channel occupancy over the last 15 seconds. A LoRa packet at SF9/BW125kHz takes about 0.5–1 second, so a single packet shows up as roughly 3–7% airtime. High airtime means the channel is busy — more collisions.
-- **Noise Floor (dBm)** — background noise, measured constantly, even without packets. −100 to −112 dBm is a very clean channel. Rising noise (e.g. −90 dBm) means interference from other devices.
-- **RSSI (dBm)** — the power of the last received packet. −20 dBm — very close, −60 dBm — good signal, −90 dBm — weak, −120 dBm — barely decodable. Measured only when a packet is received.
-- **SNR (dB)** — how much stronger the signal is than the noise. +10 dB — excellent, 0 dB — signal equals noise, −10 dB — signal is below noise, but LoRa's spread spectrum can still decode it.
+- **Airtime % (15s):** occupancy last 15 s. SF9/BW125 packet ~0.5-1 s → roughly 3-7% for one packet. High airtime → more collisions.
+- **Noise Floor (dBm):** continuous. About −100 to −112 dBm is clean; −90 dBm class often means interference.
+- **RSSI (dBm):** last packet only. Rough guide: −20 close, −60 good, −90 weak, −120 barely decodable.
+- **SNR (dB):** +10 strong, 0 at noise, −10 below noise but LoRa may still decode.
 
-#### Extra charts
+#### Extra charts (when the board reports them)
 
-If the RNode board reports the relevant data, three more charts appear below the main four:
+| Chart | Meaning |
+|-------|---------|
+| **Ch. Load %** | Channel load including foreign traffic |
+| **Rate** | Current bitrate |
+| **TX bps** | Outgoing rate; overlay can show bytes since observation start |
 
-| Chart | Description |
-|-------|--------------|
-| **Ch. Load %** | Channel load — including other traffic, not just your own |
-| **Rate** | Current data transfer rate (bps/kbps) |
-| **TX bps** | Current outgoing traffic rate; the overlay also shows total bytes transmitted since observation began |
+### RF Activity (LoRa)
 
-### RF Activity (LoRa) — raw packet log
+Per-packet log: time, interface, bar, RSSI, SNR. Noise-floor changes as separate lines.
 
-A separate panel next to the telemetry shows a line-by-line log of every received LoRa packet: time, interface, a signal-strength bar, RSSI, and SNR. Noise floor changes are logged as separate lines.
+- Refresh / **Clear** (also resets the counter)
 
-- **↻** — manually refresh the log
-- **Clear** — clear the log (resets the packet counter)
-
-Useful for seeing live whether the RNode is hearing anything at all, and how well — faster than waiting for the charts to build up.
+Faster than waiting for charts to prove the radio hears anything.
 
 ### Interference Events
 
-An interference event is logged automatically when the noise floor rises more than 3 dB above the rolling baseline (the average of the last ~6 samples, roughly one minute). Each event shows: time, interface, current noise, the delta above baseline, and the baseline itself.
+Logged when noise rises more than **3 dB** above a rolling baseline (~6 samples, ~1 minute). Fields: time, interface, noise, delta, baseline.
 
-Common causes: nearby transmitters on the same frequency, industrial equipment, Wi-Fi on adjacent bands, lightning.
+Common causes: co-channel TX, industrial gear, adjacent Wi-Fi, lightning.
 
-- Clicking the **⚡ Interference Events** title opens an explanation of the metric
-- **Clear** — clear the event log
+- Title click explains the metric; **Clear** wipes the list
 
-### Connecting RNode via USB
+### USB
 
-RNode connects to the gateway via USB. To find the port, use **System → Quick Commands → PORTS** or over SSH:
+**System → Quick Commands → PORTS**, or:
 
 ```bash
 ls /dev/ttyUSB* /dev/ttyACM*
 ```
 
-### Connecting RNode via Wi-Fi
+### Wi-Fi RNode
 
-Supported boards: **Heltec LoRa32 v3**, **Heltec LoRa32 v4** (ESP32-S3).
-
-> ⚠️ Heltec v2 only supports USB — Wi-Fi isn't available in the RNode firmware for it.
-
-Wi-Fi mode setup:
+Boards: **Heltec LoRa32 v3**, **Heltec LoRa32 v4** (ESP32-S3). Heltec v2 is USB-only in RNode firmware.
 
 ```bash
 rnodeconf /dev/ttyACM0 -N
 rnodeconf /dev/ttyACM0 --wifi sta --ssid NETWORK_NAME --psk PASSWORD
 ```
 
-After setup, disconnect USB and power it from a charger. RNode will connect to Wi-Fi. Find its IP in your router's client list.
-
-In the Reticulum config ([[Configs|10 Configs]]), add the interface:
+Then power from a charger; find the IP on the LAN. In [[Configs|10 Configs]]:
 
 ```ini
 [[RNode-WiFi]]
@@ -93,43 +82,39 @@ In the Reticulum config ([[Configs|10 Configs]]), add the interface:
   codingrate = 8
 ```
 
-To connect several RNodes at once (say, a USB board at home and a Wi-Fi board at a remote spot), add several `RNodeInterface` sections to the config with different names — each will show up as its own tab on this page.
-
-> ⚠️ The Wi-Fi network must be 2.4 GHz. ESP32 doesn't support 5 GHz.
+Several named `RNodeInterface` blocks → several tabs. Wi-Fi must be **2.4 GHz** (ESP32 has no 5 GHz).
 
 ### LoRa parameters
 
 #### Frequency
 
-In Russia, license-free bands are **433 MHz** and **868–869 MHz**.
-
-Recommended value for 868 MHz: `869525000` (band center).
+Russia licence-free: **433 MHz** and **868-869 MHz**. Common 868 centre: `869525000`.
 
 #### Bandwidth
 
 | Value | Range | Speed |
 |-------|-------|-------|
-| 125000 | maximum | low |
-| 250000 | medium | medium |
-| 500000 | minimum | high |
+| 125000 | max | low |
+| 250000 | mid | mid |
+| 500000 | min | high |
 
-#### Spreading Factor (SF 7–12)
+#### Spreading Factor (SF 7-12)
 
 | SF | Range | Speed |
 |----|-------|-------|
-| 7 | minimum | maximum |
-| 9 | balanced | balanced |
-| 12 | maximum | minimum |
+| 7 | min | max |
+| 9 | mid | mid |
+| 12 | max | min |
 
 #### TX Power (dBm)
 
-Maximum depends on the chip and local regulations. For SX1262, typically 17–22 dBm.
+Chip and law limit the ceiling. SX1262 often 17-22 dBm.
 
-### Diagnosing from telemetry
+### Reading the meters
 
-- **High Noise Floor** (>-90 dBm) — interference; try changing frequency or repositioning the antenna. Check the **Interference Events** panel to see if noise is climbing steadily
-- **High Airtime** (>50%) — channel is congested, consider changing frequency
-- **RSSI < -120 dBm** — weak signal, needs an antenna with better gain or positioning
-- **RF Activity is empty even though a transmitter nearby is active** — check that frequency/bandwidth/SF match the other side, and check the antenna's physical connection
+- Noise **&gt; −90 dBm**: interference; move freq/antenna; watch Interference Events
+- Airtime **&gt; 50%**: congested channel
+- RSSI **&lt; −120 dBm**: weak path / antenna
+- Empty RF Activity while a known TX is near: SF/BW/freq mismatch or bad RF cable
 
-> ℹ️ RNode only tells you about traffic on its own configured channel. To passively scan a wider range, or to detect Meshtastic/MeshCore LoRa traffic that isn't part of your Reticulum network at all, see the [[SDR|07 SDR]] tab (needs a separate RTL-SDR dongle).
+> RNode only sees its configured channel. For wide scans or Meshtastic/MeshCore PHY that is not your Reticulum net, use [[SDR|07 SDR]] with a separate RTL-SDR stick.

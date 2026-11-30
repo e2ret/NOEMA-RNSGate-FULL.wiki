@@ -1,85 +1,61 @@
-# Chat — Built-in P2P chat
+# Chat: built-in LXMF chat
 
-<!--<img width="800" alt="chat" src="https://github.com/user-attachments/assets/95e2dce3-4cd9-482e-b624-ec65a231a186" />-->
-
-
-The **CHAT** tab is the gateway's direct LXMF chat. It lets you message any LXMF client (Sideband, CrossTalk, MeshChat) right from the dashboard.
+Dashboard LXMF chat with other LXMF clients (Sideband, CrossTalk, MeshChat, and similar).
 
 ### Your address
 
-Shown at the bottom of the left panel. Matches the **NOEMA Chat** address on the [[Services|01 Services#services-and-addresses]] page. Share it with whoever you want to start chatting with.
+Bottom of the left panel; same **NOEMA Chat** address as on [[Services|01 Services#services-and-addresses]].
 
 ### Display name
 
-The **My name…** field at the bottom of the contacts panel sets your display name — this is the name visible to other users in Sideband and CrossTalk as your gateway name. Type a name and press **Enter** or click **✓** to save. Applied after the next dashboard restart.
+**My name…** at the bottom of contacts: name other clients show for this gateway. Enter / ✓. Applies after the next dashboard restart.
 
 ### Contacts
 
-#### Adding a contact
-
-1. Paste the LXMF address into the **LXMF address...** field
-2. Click **+**
-
-#### Removing a contact
-
-Open the chat with the contact → click **Remove** in the top-right corner.
-
-> ⚠️ Removing a contact also deletes the chat history and attached files.
-
-#### Renaming a contact
-
-The **✏** button next to the contact's name.
+1. Paste LXMF address → **+**
+2. **Remove** in an open chat deletes contact, history, and files
+3. **✏** renames the contact
 
 ### Messaging
 
-- Type text into the **Message...** field
-- Send with **Enter** or the **Send** button
+Text in **Message…**; Enter or **Send**.
 
-#### Attaching files
+Attachments: 📎 or drag-drop; preview above the field; ✕ cancels. Text + file in one send is allowed.
 
-- **📎** button — pick a file
-- Or drag & drop a file into the messages area
-- A preview of the attached file appears above the input field
-- **✕** button — cancel the attachment
+### RF on incoming bubbles (v1.1.28)
 
-You can send a file and a text caption at the same time.
+When a message arrives over an RNode, the bubble can show **RSSI (dBm)**, **SNR (dB)**, and **hops**. Values come from the radio at receive time. Older history without those fields stays blank. TCP/I2P-only arrivals usually omit RSSI/SNR.
 
 ### Notifications
 
-When a new message arrives:
-- **Sound** — always plays, regardless of which chat is open
-- **Toast** — a pop-up notification at the bottom of the screen
-- **Browser push** — if allowed in the browser
-- **Unread badge** — shown over the Chat button in the navigation bar in any state (collapsed or expanded)
+On new message:
 
-#### Sound settings
+- **Browser WebAudio** beep (if the panel is open and sound ≠ Off)
+- **Phone speaker** beep on the device itself (**v1.1.28**), even if the browser tab is closed (PulseAudio/`paplay` as user `phablet` on Ubuntu Touch builds)
+- Toast at the bottom of the page
+- Browser push, if permitted
+- Unread badge on Chat in the nav
 
-In [[System|11 System]] → **Chat Settings**:
+#### Sound settings (v1.1.28)
 
-| Setting | Description |
-|---------|-------------|
-| Notification sound | Choose a sound: Default, Double beep, High tone, Low tone, Bell, Off |
-| Volume | Volume 0–100% |
-| ▶ Test | Preview the selected sound |
+Under [[System|11 System]] → **System** (not Chat Settings):
 
-Settings are saved in the browser's localStorage.
+| Setting | Values |
+|---------|--------|
+| Notification sound | Default, Double beep, High, Low, Bell, Off |
+| Volume | 0-100% |
+| Test | Plays browser beep and phone speaker |
 
-### History management
+Stored on the gateway (`~/.config/noema/sound.json` on the phone path). The old Chat Settings / localStorage sound controls are removed.
 
-In [[System|11 System]] → **Chat Settings**:
-- **Save limits** — set storage limits (message count, file size)
-- **Clean files now** — delete attachment files over the limit
-- **Clear all history** — completely clear history and files for all chats
+### History
 
-Or, in an open chat → **Remove** — deletes the contact, history, and files.
+[[System|11 System]] → **Chat Settings**: max messages, max attachment MB, **Save limits**, **Clean files now**, **Clear all history**. Or **Remove** in a chat.
 
-### Mobile version
+### Mobile
 
-On screens ≤600px, chat runs in a single-pane mode:
-- Starting screen — contact list
-- Tap a contact — go to chat
-- **‹** button — back to contacts
+≤600 px: contact list first; tap opens chat; **‹** returns. **v1.1.21** full-height layout keeps compose usable. **v1.1.20** pins compose when the contact list is long.
 
 ### Backup
 
-Chat history, contacts, and files are part of the general Backup ([[Backup & Restore|11 System#backup--restore]]). Restoring from an archive fully restores the conversation history.
+History, contacts, and files ride in [[Backup & Restore|11 System#backup--restore]].

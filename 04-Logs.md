@@ -1,66 +1,62 @@
-# Logs — Service logs, built-in terminal, and LXMF Messages
+# Logs: journals, terminal, LXMF Messages
 
-<!--<img width="800" alt="logs" src="https://github.com/user-attachments/assets/cbdc837a-59e7-46b9-9009-2e40330b1300" />-->
+<!-- screenshot placeholder -->
 
-
-The **LOGS** tab shows system service logs without needing SSH. In Full it's split into three columns: the log viewer on the left, a **full web terminal** in the center, and **LXMF Messages** on the right.
+Three columns in Full: journal viewer (left), **web terminal** (centre), **LXMF Messages** (right).
 
 ### Log viewer
 
-| Element | Description |
-|---------|-------------|
+| Control | Role |
+|---------|------|
 | Service selector | dashboard, noema_lxmf_bridge, nomadnet, rbrowser, wardrive_bot, wardrive_map |
-| **↻ Refresh** | Manually refresh the log |
-| **Auto** | Auto-refresh every 3 seconds |
-| **Clear view** | Clear the display (the log on disk is not deleted) |
+| **Refresh** | Manual reload |
+| **Auto** | Refresh every 3 s |
+| **Clear view** | Clears the pane only (disk journals stay) |
 
-> ℹ️ The **rnsd** entry stays in the list for viewing historical/system Reticulum logs, even though in Full the Reticulum stack itself runs inside the `noema_lxmf_bridge` process rather than as a separate service (see [[Services|01 Services]]). Look for the main Reticulum activity in the **noema_lxmf_bridge** logs.
+> **rnsd** may still appear for old journal lines. In Full there is no `rnsd` unit; Reticulum lives in **dashboard**. For live RNS/bridge lines prefer **noema_lxmf_bridge** and **dashboard**.
 
-#### What to look at
+#### What to watch
 
-**noema_lxmf_bridge** — logs for the MQTT bridge and the Reticulum stack running inside it: broker connection, incoming/outgoing messages, errors, interface activity, routes, announces.
+**noema_lxmf_bridge:** MQTT link, LXMF in/out, bridge errors.
 
-Signs of normal operation:
+Healthy scraps:
+
 ```
 Connected to MQTT broker
 LXMF message received from ...
 Published to MQTT topic message/lxmf/receive
 ```
 
-**i2pd** — I2P daemon logs: tunnels, peer count, connection errors.
+**i2pd:** tunnels, peers, connect errors.
 
-**dashboard** — Dashboard Flask app logs: HTTP requests, API errors.
+**dashboard:** Flask HTTP, API errors, owned Reticulum boot lines.
 
 ### Built-in terminal
 
-The center column is a full terminal (built on xterm.js), connected to the device's real shell through the dashboard's server. It lets you run arbitrary commands **right from the browser**, no SSH client needed.
+xterm.js session to a real shell on the device. No separate SSH client required.
 
-- **↺** — reconnect the terminal (open a new session)
-- **Clear** — clear the terminal screen (doesn't end the session itself)
-- The terminal reconnects automatically if the connection drops (e.g. after **Restart Dashboard** or a network hiccup)
+- **Reconnect**: new session
+- **Clear**: clear screen; session stays
+- Auto-reconnect after dashboard restart or brief network drop
 
-> ⚠️ **Security note.** This terminal gives full access to the device's command line — it's effectively the same as SSH access, minus the SSH password: if the dashboard is reachable, so is the device. Don't expose the dashboard's port to the internet without additional protection (VPN, a reverse proxy with authentication, IP restrictions, etc.) — otherwise the terminal (and the whole dashboard) becomes reachable by anyone.
+> **Security.** Same reach as shell access without an SSH password gate: if the dashboard is reachable, so is the terminal. Do not expose the dashboard port to the public internet without VPN, authenticated reverse proxy, or IP restriction.
 
-Typical uses for the terminal:
-- Quick `journalctl`, `systemctl status`, `df -h` checks without switching to an SSH client
-- One-off debugging of a [[Nomadnet|09 Nomadnet]] script right on the spot
-- Manual config file operations not covered by the [[Configs|10 Configs]] tab
+Typical uses: `journalctl`, `systemctl status`, `df -h`; quick [[Nomadnet|09 Nomadnet]] script checks; file ops outside [[Configs|10 Configs]].
 
 ### LXMF Messages
 
-The right column shows a live feed of all LXMF messages passing through the gateway — both incoming and outgoing. Previously shown on the Monitor tab (removed in this version).
+Live feed of LXMF through the gateway (in and out). Replaces the old Monitor tab.
 
-Each entry shows the timestamp, direction, sender/recipient address, and message content. The **CLEAR** button clears the display without affecting any stored data.
+Each line: time, direction, addresses, text. **CLEAR** clears the pane only.
 
-### SSH equivalent
-
-If the dashboard is unavailable:
+### Without the dashboard
 
 ```bash
 journalctl -u noema_lxmf_bridge -n 100 --no-pager
+journalctl -u dashboard -n 100 --no-pager
 journalctl -u i2pd -n 50 --no-pager
 ```
 
-### Freeing up disk space
+### Disk pressure
 
-If the disk is filling up with logs — use **System → Quick Commands → CLEAN LOGS**. This caps the journald size and clears i2pd and syslog logs.
+**System → Quick Commands → CLEAN LOGS** caps journald and clears i2pd/syslog bulk.

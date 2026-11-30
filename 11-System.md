@@ -1,199 +1,138 @@
-# System — System and Maintenance
+# System: maintenance
 
-<!-- screenshot of the old interface (replace with a new one):
-<img width="800" alt="system" src="https://github.com/user-attachments/assets/f0a4d400-50b5-4360-a0c1-9eb10223aa07" />
--->
+Left sub-tabs (phone: button row): **Operations** (Quick Commands, Maintenance, System, Backup & Restore), **Versions**, **Chat & Access**, **Telegram**, **Globe**.
 
-
-The **SYSTEM** tab contains maintenance tools, component updates, access control, and backup management.
-
-The page has its own tabs on the left (on a phone: a row of buttons above the content): **Operations** (Quick Commands, Maintenance, System, Backup & Restore), **Versions**, **Chat & Access** (Chat Settings, Access Control, Local AI), **Telegram** and **Globe**.
-
-> ℹ️ **Architectural difference from Lite.** In Full, the dashboard keeps the Reticulum (RNS) stack directly inside its own process — there's no separate `rnsd` systemd service (see [[Services|01 Services]]). Commands and settings on this page are still labeled "RNSD" / "rnsd" for consistency with Lite, but they actually control the Reticulum stack running inside `noema_lxmf_bridge`, not a standalone service.
+> **Lite difference.** Full has no `rnsd` unit. Labels may still say RNSD/rnsd; actions restart the Reticulum stack inside **dashboard** (and related services as listed).
 
 ### Quick Commands
 
-Run commands without SSH:
+| Command | Role |
+|---------|------|
+| **PORTS** | USB / tty devices |
+| **RNSTATUS** | Interface status (`rnstatus`; dashboard also caches this ~8 s since **1.1.27** to stop CPU stampede / HTTP 500) |
+| **RESTART LXMF** | Restart bridge |
+| **RESTART DASHBOARD** | Restart dashboard + owned RNS; page reloads when up |
+| **MEMORY** / **UPTIME** | Host stats |
+| **CLEAN LOGS** | Trim journals / syslog bulk |
+| **⬆ UPDATE NOEMA** | Pull from GitHub and restart core services |
 
-| Command | Description |
-|---------|-------------|
-| **PORTS** | List connected USB devices (`lsusb`, `ls /dev/ttyUSB*`) |
-| **RNSTATUS** | Status of all Reticulum interfaces |
-| **RESTART LXMF** | Restart LXMF Bridge |
-| **RESTART DASHBOARD** | Restart the dashboard (and the Reticulum stack running inside it). The page reloads automatically once the service is back up. |
-| **MEMORY** | RAM usage |
-| **UPTIME** | System uptime |
-| **CLEAN LOGS** | Clear system logs |
-| **⬆ UPDATE NOEMA** | Update the gateway from GitHub and restart services |
-
-> ℹ️ For commands with interactive or long-running output, the built-in terminal on the [[Logs|04 Logs]] tab is more convenient — Quick Commands are meant for short one-shot commands with a single burst of output.
+Long interactive work: prefer the [[Logs|04 Logs]] terminal. Quick Commands are one-shot output.
 
 #### Update NOEMA
 
-The **⬆ UPDATE NOEMA** button does:
-1. `git fetch` + `git reset --hard origin/main` — brings the local copy exactly in line with the repository
-2. Updates Python dependencies
-3. Restarts the dashboard and noema_lxmf_bridge services
+Typical flow: `git fetch` + hard align to `origin/main`, pip upgrades, restart dashboard and bridge.
 
-If an orange **⬆ UPDATE** badge appears in the dashboard header, a new version is available. Click it to trigger the update.
+Header badge **⬆ UPDATE** when the box is behind `origin/main` and git works.
 
-> ⚠️ Any unsaved local changes on the device will be overwritten by the repository version.
+**v1.1.28:** if `git` is missing (common on Ubuntu Touch phones) or `git fetch` fails, the UI shows that fact instead of hiding the control as “already up to date”. Install/update then needs SSH or a host that has git, or a manual copy of the release pack.
 
-#### Manual update via SSH
+> Uncommitted local edits on the device are overwritten by the update path.
 
-If the version is old and the **⬆ Update NOEMA** button isn't there yet (or the dashboard won't open):
+#### Manual update (SSH / terminal)
 
 ```bash
 cd /root/NOEMA-RNSGate-FULL && git fetch origin && git reset --hard origin/main
 systemctl restart dashboard noema_lxmf_bridge
 ```
 
-This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services. You can also run this from the built-in terminal on the [[Logs|04 Logs]] tab if the dashboard itself opens but you need to run the command by hand.
-
-> ⚠️ **Don't edit project files manually over SSH** (`install.sh`, `app.py`, `index.html`, etc.) — git doesn't track such edits as a commit, and the next auto-update will fail with `Your local changes... would be overwritten by merge`, aborting the update. If you edited something manually for testing, either revert it (`git checkout -- filename`) or accept that it'll be overwritten by the command above on the next update.
-
-> ⚠️ **Don't copy files into the project directory manually** (e.g. via `scp` without committing) — git treats them as untracked and will abort the update with `untracked working tree files would be overwritten by merge`. Fix: remove the untracked files or folder first, then pull:
-> ```bash
-> rm -rf /path/to/untracked-folder
-> git pull
-> ```
+> Do not hand-edit tracked files over SSH and expect the next pull to merge. Revert with `git checkout -- file` or accept overwrite.
+>
+> Do not drop untracked files into the tree via `scp`; pull aborts with untracked overwrite. Remove them first, then pull.
 
 ### Support / error report
 
-**System → Support** builds a sanitized diagnostic zip (service journals, `systemctl` status, versions, ports, redacted configs — **no** identities or passwords).
+**System → Support** builds a sanitized zip (journals, `systemctl`, versions, ports, redacted configs; **no** identities/passwords). Describe the fault, **Collect & download**, send the zip yourself.
 
-1. Describe what broke and optionally leave a contact.
-2. Press **Collect & download** — save the zip and share it yourself (chat, email, whatever works).
-
-### Uninstall (clean reinstall)
-
-There was no uninstall script in older releases. Current trees include `uninstall.sh` next to `install.sh`:
+### Uninstall
 
 ```bash
-cd /root/NOEMA-RNSGate-FULL   # or wherever you cloned
+cd /root/NOEMA-RNSGate-FULL
 sudo bash uninstall.sh
 ```
 
-Stops NOEMA services, removes systemd units, the install directory, `lxmf-tools`, rBrowser, `/etc/noema`, and wardrive configs/DB. **Keeps** Reticulum and Nomadnet identities so a reinstall can reuse them. Full wipe (new mesh identity):
+Stops services, removes units and install trees listed by the script. Keeps Reticulum/Nomadnet identities unless:
 
 ```bash
 sudo bash uninstall.sh --purge --yes
 ```
 
-Then install again with `sudo bash install.sh`. System packages (`i2pd`, `bluez`, Python, …) are left in place.
+Then `sudo bash install.sh`. Distro packages (`i2pd`, `bluez`, Python, …) stay.
 
 ### Maintenance
 
-| Setting | Description |
-|---------|--------------|
-| **Restart rnsd every night at 04:00** | Automatic nightly Reticulum restart via cron — frees up accumulated memory (the routing table grows over time on active networks) |
-| **TCP watchdog** | Checks TCP interface status (`rnstatus`) every 5 minutes and automatically restarts Reticulum if a dropped TCP interface is detected — useful on unstable internet or during power outages |
+| Setting | Role |
+|---------|------|
+| **Restart rnsd every night at 04:00** | Cron restart of the RNS-owning stack; trims growing path tables |
+| **TCP watchdog** | Every 5 min via `rnstatus`; restarts RNS if a TCP iface is down. 10 min cooldown between restarts. Log: `/var/log/noema_tcp_watchdog.log` |
 
-Both toggles control the system cron directly. State is pulled from the real crontab every time you open the tab.
-
-**TCP watchdog** has a 10-minute cooldown between restarts — it won't restart-storm during a long outage, it just waits for the next check. Log: `/var/log/noema_tcp_watchdog.log`.
-
-> ℹ️ The nightly restart and the TCP watchdog solve different problems: the first frees memory from a bloated routing table on a schedule, the second reacts to an actual dropped connection. Recommended to enable both.
+State read from real crontab when you open the tab. Nightly = memory; watchdog = dead TCP. Both are useful on busy or flaky links.
 
 ### Dashboard polling frequency
 
-A setting that doesn't exist in Lite. The dashboard periodically polls the device's API to refresh metrics, charts, logs, and statuses — by default several times a second/minute in total across all tabs. On weak hardware (e.g. Orange Pi Zero), this can noticeably load the CPU.
+Full-only. Multiplier on UI poll intervals (localStorage per browser):
 
-| Mode | Polling interval multiplier |
-|------|------------------------------|
-| **Fast (default)** | 1× — standard refresh rate |
+| Mode | Multiplier |
+|------|------------|
+| **Fast (default)** | 1× |
 | **Normal** | 2× slower |
 | **Slow / Low-power** | 4× slower |
 
-The setting is stored in the browser's localStorage (so it's per browser/device you're viewing the dashboard from) and applies immediately after selection, no page reload needed.
+Orange Pi Zero class hardware often needs Normal or Slow.
 
-### System — Device Management
+### Device management
 
-| Action | Description |
-|--------|-------------|
-| **Restart Dashboard** | Restarts the dashboard and the Reticulum stack. The page reloads automatically once the service is back up. |
-| **Reboot Device** | Reboots the whole device |
-| **Reset All Identity** | Resets all cryptographic keys |
+| Action | Effect |
+|--------|--------|
+| **Restart Dashboard** | Dashboard + owned RNS |
+| **Reboot Device** | Full reboot |
+| **Reset All Identity** | New crypto identities |
 
-#### Reset All Identity
+**Reset All Identity** deletes LXMF (bridge+chat), Reticulum, I2P, Nomadnet identities and chat data. Keeps MQTT/reticulum *config text*, Nomadnet pages, scripts. Irreversible; backup first.
 
-Deletes all of the gateway's identifiers. Use this before selling or handing off the device.
+### Sound (v1.1.28)
 
-**What gets deleted:**
-- LXMF keys (bridge and chat)
-- Reticulum identity
-- I2P keys (router + tunnel)
-- Nomadnet identity
-- Chat history and contacts
+Under **System** (not Chat Settings):
 
-**What's kept:**
-- MQTT and Reticulum configs
-- Nomadnet pages (.mu files)
-- Scripts
+| Control | Role |
+|---------|------|
+| Notification sound | Default / Double / High / Low / Bell / Off |
+| Volume | 0-100% |
+| Test | Browser beep + phone speaker |
 
-> ⚠️ **Irreversible.** After a reset, the device gets new addresses. Take a Backup beforehand.
+Incoming chat triggers phone speaker when the panel is closed (Ubuntu Touch / `phablet` Pulse path). Mini-PC without that user/path silently skips speaker play.
 
 ### Chat Settings
 
-| Setting | Description |
-|---------|--------------|
-| Max messages per contact | Maximum messages kept in history per contact |
-| Max files MB | Maximum total size of attachments |
-| Notification sound | New message sound (Default, Double beep, High, Low, Bell, Off) |
-| Volume | Notification volume 0–100% |
-
-**Buttons:**
-- **Save limits** — save the limits
-- **Clean files now** — delete files over the limit
-- **Clear all history** — clear all chat history and files
+Message/file retention limits; **Save limits**, **Clean files now**, **Clear all history**. Sound controls no longer live here.
 
 ### Access Control
 
-Protection against unwanted messages to the gateway's addresses. Two independent whitelists — for the LXMF Bridge and for the built-in NOEMA Chat. Both paths are additionally protected against duplicate messages.
+Two whitelists: Bridge (MQTT path) and NOEMA Chat. Plus automatic 1-hour LXMF dedup across parallel TCP paths (stops double HA triggers / double chat rows).
 
-#### Bridge Access Control
+#### Bridge
 
-Restricts who can send messages to the LXMF Bridge address (the one that forwards to MQTT → Home Assistant).
+| Field | Role |
+|-------|------|
+| Whitelist on | Only listed senders accepted |
+| Allowed addresses | 32-char hex |
+| Rate limit | Default 5 msg/min/sender |
+| Cooldown | Default 60 s when over limit |
 
-| Field | Description |
-|-------|-------------|
-| **Whitelist toggle** | When on — only messages from listed addresses are accepted, everything else is silently dropped |
-| **Allowed LXMF addresses** | A list of hex addresses (32 characters), add/remove via buttons |
-| **Rate limit** | Max messages per minute from a single sender (default 5) |
-| **Cooldown** | Sender blocked when the limit is exceeded, in seconds (default 60) |
+Writes `/etc/noema/bridge.cfg` `[access]` and restarts `noema_lxmf_bridge`.
 
-Changes are saved to `/etc/noema/bridge.cfg` (section `[access]`) and **automatically restart** `noema_lxmf_bridge` to apply.
+> Whitelist **senders**, not the gateway’s own address (header / `[NOEMA] Address:` in logs).
 
-> ⚠️ Don't add the gateway's own address to the whitelist — it's shown in the dashboard header and in the bridge logs at startup (`[NOEMA] Address: ...`). The whitelist should contain **sender** addresses (your phone, trusted contacts), not the recipient's.
+#### Chat
 
-#### Chat Access Control
+Same idea for dashboard chat; `[chat_access]`; applies immediately.
 
-Same principle, but for incoming messages to the dashboard's NOEMA Chat (doesn't affect Bridge/MQTT).
+#### Finding your LXMF address
 
-| Field | Description |
-|-------|-------------|
-| **Whitelist toggle** | When on — only messages from listed addresses get saved to chat |
-| **Allowed LXMF addresses** | Separate list from the Bridge whitelist |
+CrossTalk: Settings → LXMF Address. Sideband: identity icon. NomadNet: `!i` or identity settings.
 
-Saved to `/etc/noema/bridge.cfg` (section `[chat_access]`), applies **immediately**, no dashboard restart needed.
+### Local AI (LXMF Bridge)
 
-#### Message deduplication
-
-Works automatically, no separate settings in the dashboard. With multiple TCP interfaces to the same contact (rmap.world, relay nodes, etc.), an LXMF message can arrive more than once over different routes at the same time. Both Bridge and Chat remember each message's unique ID for **1 hour** and silently drop repeats — prevents double-triggering Home Assistant automations and duplicate entries in chat history.
-
-#### How to find your LXMF address to add to the whitelist
-
-- **CrossTalk**: Settings → LXMF Address (bottom of the chat list)
-- **Sideband**: identity icon in the app header
-- **NomadNet**: `!i` command in the console, or in identity settings
-
-### Local AI — Local AI in the LXMF Bridge
-
-The LXMF Bridge can answer questions using a local LLM (llama.cpp or an Ollama-compatible server) right in the chat — fully offline, no internet required. It's configured only via the config file — there's no dedicated dashboard UI for it.
-
-#### Setup
-
-Add a `[llm]` section to `/etc/noema/bridge.cfg`:
+`/ask` via llama.cpp / Ollama-compatible HTTP. Config only (no dedicated UI):
 
 ```ini
 [llm]
@@ -204,122 +143,58 @@ timeout = 60
 system_prompt = You are a helpful assistant reachable over a Reticulum mesh. Keep answers short.
 ```
 
-| Parameter | Description |
-|-----------|--------------|
-| `enabled` | `1` enables the `/ask` command, defaults to `0` (off) |
-| `url` | Your llama.cpp server's (`llama-server`) `/completion` endpoint address |
-| `max_tokens` | Maximum length of the model's reply |
-| `timeout` | Reply wait timeout, in seconds |
-| `system_prompt` | System prompt that shapes the model's behavior |
+Restart bridge after edit. Reply path: immediate “Thinking…”, then “AI” message. Work runs off the LXMF thread. Gateway does not host the model weights.
 
-After editing the config, restart the bridge:
+### Telegram
 
-```bash
-systemctl restart noema_lxmf_bridge
-```
-
-#### Usage
-
-Send `/ask <question>` to the LXMF Bridge address from any LXMF client (Sideband, CrossTalk). The bot immediately replies "🤖 Thinking…", then sends the model's answer as a separate message titled "AI" a few seconds later.
-
-The query to the model runs in a separate thread — it doesn't block processing of other LXMF messages while the answer is being generated.
-
-> ℹ️ Requires an LLM server (llama.cpp/llama-server with an OpenAI-compatible `/completion` API) already running and reachable on the network. The gateway itself doesn't run or store the model.
-
-### Telegram Notifications
-
-The gateway can send Telegram notifications when it receives incoming messages.
-
-#### Setup
-
-1. Create a bot via [@BotFather](https://t.me/BotFather) → get a **Bot Token**
-2. Find your **Chat ID** via [@userinfobot](https://t.me/userinfobot)
-3. Enter the token and chat_id in the fields → click **Save**
-4. Click **Test** — you should receive a test message
-
-#### Notification sources
-
-| Checkbox | Description |
-|----------|-------------|
-| **LXMF Bridge messages** | Notifications for messages to the LXMF Bridge (bot) address |
-| **Chat messages** | Notifications for messages in the gateway's personal chat (NOEMA Chat) |
+BotFather token + chat id → Save → Test. Checkboxes: Bridge messages / Chat messages.
 
 ### Backup & Restore
-#### What's included in a Backup
-| Category | Files |
-|----------|-------|
-| **configs** | reticulum.cfg, noema_bridge.cfg (including access/chat_access/llm settings), nomadnet.cfg, i2p tunnels, dashboard_override.conf (systemd watchdog) |
-| **identity** | LXMF Bridge identity (`lxmfy_data`/`lxmfy_config`), reticulum identity, i2p router keys, tunnel keys, i2p_reticulum.dat, rns destinations, chat lxmf identity |
-| **pages** | All Nomadnet .mu files |
-| **scripts** | All .py and .sh scripts |
-| **data** | chat_history, chat_contacts, chat_files, monitored_nodes, node_tracker.json (Node Tracker node list) |
-| **Globe** | `netmap.json` (gateway position) |
 
-> ℹ️ **monitored_nodes** is the accumulated node list shown on the [[Nodes|02 Nodes]] tab. It's part of the backup, so the node radar doesn't start from a blank slate after a restore.
+| Category | Contents |
+|----------|----------|
+| configs | reticulum, bridge (access/chat_access/llm), nomadnet, i2p tunnels, dashboard_override |
+| identity | LXMF bridge/chat, reticulum, i2p keys, destinations |
+| pages | Nomadnet `.mu` |
+| scripts | `.py` / `.sh` |
+| data | chat history/contacts/files, monitored_nodes, node_tracker |
+| Globe | `netmap.json` |
 
-
-#### Creating a backup
-
-Click **DOWNLOAD BACKUP** — downloads a `noema_backup_YYYYMMDD_HHMMSS.zip` archive.
-
-#### Restoring from a backup
-
-1. Click **RESTORE FROM BACKUP**
-2. Select the `.zip` archive
-3. Click **UPLOAD**
-4. Reboot the device
-
-After restoring, all gateway addresses (including LXMF Bridge), chat history, whitelists, pages, and scripts return to their original state.
-
-> ✅ Backup preserves all cryptographic keys, including the LXMF Bridge identity — gateway addresses stay the same after restoring.
+**DOWNLOAD BACKUP** → `noema_backup_YYYYMMDD_HHMMSS.zip`. Restore: upload zip → reboot. Keys preserved → same LXMF Bridge address after restore.
 
 ### Globe
 
-Settings of the globe on the [[Services|01 Services]] page.
+- Gateway lat/lon (or pick on globe) → `dashboard/netmap.json`, in backup
+- Offline GeoIP: **Download** DB-IP City Lite (~100 MB, resumes) or **Choose file…** (`.mmdb` / `.mmdb.gz` / `ipcity.bin`). No online IP lookup from the gateway
+- `maxminddb` needed for `.mmdb` (`install.sh`); not for `ipcity.bin`
 
-- **Gateway position** — latitude and longitude of your gateway (or pick the point on the globe). It is the point the arcs start from. It is stored in `dashboard/netmap.json` and included in backup/restore.
-- **GeoIP database** — the offline database that turns the IP addresses of your TCP interfaces into places. No IP address is ever looked up online. Two ways to install it:
-  - **Download** (shown while no database is installed): DB-IP City Lite (CC BY 4.0) from db-ip.com, about 100 MB; the download resumes after a broken connection. On a slow link it can take long.
-  - **Choose file…**: upload a file yourself — a `.mmdb` / `.mmdb.gz`, or an `ipcity.bin` (the format of the Noema Snitch database). It is checked and unpacked on the gateway. The same button replaces an installed database with a newer file.
-- The Python package `maxminddb` is needed for `.mmdb` files (installed by `install.sh`; not needed with `ipcity.bin`).
-
-**What `ipcity.bin` is.** A compact version of the same free database, **DB-IP City Lite** (CC BY 4.0, [db-ip.com](https://db-ip.com/db/download/ip-to-city-lite)), in the format used by Noema Snitch. It is smaller and loads without extra packages. It is **not part of the GitHub repository** (it is too large), so it is never installed together with the dashboard: either press **Download** (the dashboard fetches the original database itself) or, if you already have the file, install it once with **Choose file…** on this tab. The database is stored on the gateway; nothing is looked up online, so no IP address leaves the gateway. A new database is published every month; replace it the same way whenever you like, the globe works with any version.
+`ipcity.bin` is compact DB-IP City Lite for Noema Snitch format; not shipped in the git tree (size). Monthly DB-IP releases can replace the file anytime.
 
 ### Versions
 
-Table of installed and latest component versions:
+Python, RNS, LXMF, lxmfy, nomadnet, paho-mqtt, Flask. **UPDATE** / **INSTALL** from the UI.
 
-| Component | Description |
-|-----------|-------------|
-| Python | Interpreter version |
-| RNS | Reticulum Network Stack |
-| LXMF | Messaging protocol |
-| lxmfy | LXMF bot framework |
-| nomadnet | Nomadnet node |
-| paho-mqtt | MQTT client |
-| Flask | Dashboard web framework |
+> Updates apply without a second confirm. Major RNS (e.g. 1.6 path DB) can be one-way. Backup first; update one component at a time.
 
-If an update is available — an **UPDATE** button appears. If a component is missing — **INSTALL**. Updates run without SSH.
-
-> ⚠️ **UPDATE applies at once, without asking again**, and a new major version of RNS can change how Reticulum stores its data (RNS 1.6 moves the path table to a database, and the change cannot be undone). Make a backup first (see [[Backup & Restore|11 System#backup--restore]]) and update one component at a time.
+**v1.1.20:** “What’s in this update?” next to the NOEMA badge links GitHub compare/changelog when an update is available.
 
 ### Troubleshooting
 
-| Problem | Solution |
-|---------|----------|
-| LoRa not detected | Quick Commands → PORTS, check the USB cable |
-| MQTT BROKER: ERR | Check the broker IP in Configs, login, password |
-| Service crashed | Logs → pick the service, or the built-in terminal: `journalctl -u service_name -n 50` |
-| No route to contact | Quick Commands → RESTART DASHBOARD, wait 30–60 sec; check network visibility on the [[Nodes|02 Nodes]] tab |
-| Dashboard won't open | `systemctl restart dashboard` over SSH (the built-in terminal isn't reachable in this case, since the dashboard itself isn't responding) |
-| I2P unstable | Normal for the first 5–10 minutes after startup |
-| Forgot the gateway's IP | Check your router's client list, or `ping noema.local` |
-| Telegram not sending | Check the token and chat_id, click Test in settings |
-| No update notification | The gateway checks GitHub every 5 minutes |
-| Whitelist enabled, messages don't get through | Check that the list has your **sender** address, not the gateway's; verify the hex character by character |
-| Memory usage grows over time | Enable Maintenance → nightly rnsd restart, or check the routing table via `journalctl -u noema_lxmf_bridge` |
-| TCP interface stuck after an internet outage | Enable Maintenance → TCP watchdog; check manually with `rnstatus`, log: `/var/log/noema_tcp_watchdog.log` |
-| Dashboard feels sluggish / high CPU on weak hardware | System → Maintenance → Dashboard polling frequency → Normal or Slow |
-| Access Control settings not showing in the UI | Refresh the page (Ctrl+Shift+R), usually a browser cache from an older dashboard version |
-| `/ask` doesn't respond / LLM error | Check that `enabled=1` under `[llm]`, and the LLM server is reachable at the configured `url`: `curl SERVER_URL/health` (can be run right in the built-in terminal) |
-| Update fails with `local changes would be overwritten by merge` | A file on the device was edited manually and no longer matches the repository. Fix: `cd /root/NOEMA-RNSGate-FULL && git fetch origin && git reset --hard origin/main`, then `systemctl restart dashboard noema_lxmf_bridge`. Manual edits will be lost — save them elsewhere first if they matter |
+| Problem | Action |
+|---------|--------|
+| LoRa missing | PORTS; USB cable |
+| MQTT ERR | Configs host/user/password |
+| Service down | Logs / `journalctl -u name -n 50` |
+| No route | RESTART DASHBOARD; wait 30-60 s; check [[Nodes|02 Nodes]] |
+| Dashboard dead | SSH `systemctl restart dashboard` |
+| I2P flaky first minutes | Wait 5-10 min |
+| Unknown IP | Router clients or `ping noema.local` |
+| Telegram silent | Token/chat id + Test |
+| No update badge | GitHub poll ~5 min; on phone without git expect **git-missing** text (1.1.28), not a silent “up to date” |
+| Whitelist drops you | Your **sender** hex, not gateway |
+| RAM climbs | Nightly restart; inspect bridge journal |
+| TCP stuck after outage | TCP watchdog; `rnstatus`; watchdog log |
+| UI heavy / many 500s on rnstatus | **1.1.27** cache; also lower polling frequency |
+| Access UI stale | Hard refresh |
+| `/ask` fails | `enabled=1`, `curl` the LLM URL from the terminal |
+| Pull blocked by local edits | `git fetch` + `git reset --hard origin/main` (loses manual edits) |

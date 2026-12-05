@@ -64,7 +64,7 @@ Click a non-Nomadnet address for the path window (known hops, interface, next ho
 
 - See how many nodes sit at 0-1 hop vs deeper relays
 - Open a Nomadnet page from the address link
-- Empty list long after restart often means no path into the mesh ([[Troubleshooting|11 System#troubleshooting]])
+- Empty list long after restart often means no path into the mesh ([[Troubleshooting|12 System#troubleshooting]])
 - Count nearby PropNodes for offline LXMF delivery odds
 
 > The list is passive. Stale **Last seen** stays until **Clear**.

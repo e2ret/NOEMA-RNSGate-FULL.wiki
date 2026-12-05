@@ -66,4 +66,4 @@ On a host upgraded from 1.1.x, **System → Update NOEMA** runs `scripts/post-up
 
 ## Upgrade note
 
-One Update is enough for Voice + map deps + wardrive units. Wait until the command finishes (pip can take several minutes), then hard-refresh the browser. See [[11 System#update-noema]].
+One Update is enough for Voice + map deps + wardrive units. Wait until the command finishes (pip can take several minutes), then hard-refresh the browser. See [[12 System#update-noema]].

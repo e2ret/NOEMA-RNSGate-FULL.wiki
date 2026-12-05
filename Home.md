@@ -23,10 +23,10 @@ Docs below match dashboard **1.2.0** ([release](https://github.com/e2ret/NOEMA-R
 | [[06 I2P]] | Anonymous overlay links |
 | [[07 SDR]] | RTL-SDR waterfall and LoRa packet detect |
 | [[08 Chat]] | Built-in LXMF chat |
-| [[12 Voice]] | Rooms, Talk Here, BT headset, dial-in, join by hash |
-| [[09 Nomadnet]] | Pages and scripts |
-| [[10 Configs]] | Config editor and interface cards |
-| [[11 System]] | Backup, updates, access, sound, globe |
+| [[09 Voice]] | Rooms, Talk Here, BT headset, dial-in, join by hash |
+| [[10 Nomadnet]] | Pages and scripts |
+| [[11 Configs]] | Config editor and interface cards |
+| [[12 System]] | Backup, updates, access, sound, globe |
 
 ### Interface
 

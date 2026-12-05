@@ -41,7 +41,7 @@ xterm.js session to a real shell on the device. No separate SSH client required.
 
 > **Security.** Same reach as shell access without an SSH password gate: if the dashboard is reachable, so is the terminal. Do not expose the dashboard port to the public internet without VPN, authenticated reverse proxy, or IP restriction.
 
-Typical uses: `journalctl`, `systemctl status`, `df -h`; quick [[Nomadnet|09 Nomadnet]] script checks; file ops outside [[Configs|10 Configs]].
+Typical uses: `journalctl`, `systemctl status`, `df -h`; quick [[Nomadnet|10 Nomadnet]] script checks; file ops outside [[Configs|11 Configs]].
 
 ### LXMF Messages
 

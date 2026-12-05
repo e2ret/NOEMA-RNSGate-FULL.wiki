@@ -20,7 +20,7 @@ One tab per `RNodeInterface` (🟢 online / 🔴 offline). Click a tab to bind c
 | **CPU Temp** | Chip temp when reported (e.g. Heltec ESP32) |
 | **Battery** | Charge; 🔌 while charging when reported |
 
-Charts about every 10 s (or slower; [[polling|11 System#dashboard-polling-frequency]]). Title click explains:
+Charts about every 10 s (or slower; [[polling|12 System#dashboard-polling-frequency]]). Title click explains:
 
 - **Airtime % (15s):** occupancy last 15 s. SF9/BW125 packet ~0.5-1 s → roughly 3-7% for one packet. High airtime → more collisions.
 - **Noise Floor (dBm):** continuous. About −100 to −112 dBm is clean; −90 dBm class often means interference.
@@ -68,7 +68,7 @@ rnodeconf /dev/ttyACM0 -N
 rnodeconf /dev/ttyACM0 --wifi sta --ssid NETWORK_NAME --psk PASSWORD
 ```
 
-Then power from a charger; find the IP on the LAN. In [[Configs|10 Configs]]:
+Then power from a charger; find the IP on the LAN. In [[Configs|11 Configs]]:
 
 ```ini
 [[RNode-WiFi]]

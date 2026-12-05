@@ -201,7 +201,7 @@ Python, RNS, LXMF, lxmfy, nomadnet, paho-mqtt, Flask. **UPDATE** / **INSTALL** f
 | Empty Wardrive iframe / INACTIVE map | **Update NOEMA** once (**1.2.0** installs units); `systemctl status wardrive_map` |
 | Globe: maxminddb missing | **Update NOEMA**; refresh Globe after a minute |
 | Voice Start stays inactive | **Update NOEMA** then Start; `systemctl status noema-voice` |
-| BT: No default controller | Hardware/driver (e.g. Tanix W2); USB BT dongle — see [[12 Voice]] |
+| BT: No default controller | Hardware/driver (e.g. Tanix W2); USB BT dongle — see [[09 Voice]] |
 | Whitelist drops you | Your **sender** hex, not gateway |
 | RAM climbs | Nightly restart; inspect bridge journal |
 | TCP stuck after outage | TCP watchdog; `rnstatus`; watchdog log |

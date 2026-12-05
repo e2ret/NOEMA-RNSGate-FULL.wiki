@@ -59,7 +59,7 @@ Map: `http://<gateway-ip>:5001` (also embedded). DB path defaults under `/etc/re
 
 ## Gateway marker
 
-**NOEMA Gateway** uses coordinates from [[System → Globe|11 System#globe]] (`netmap.json`).
+**NOEMA Gateway** uses coordinates from [[System → Globe|12 System#globe]] (`netmap.json`).
 
 ## Port
 

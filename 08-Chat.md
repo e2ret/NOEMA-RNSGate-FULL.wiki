@@ -58,4 +58,4 @@ Stored on the gateway (`~/.config/noema/sound.json` on the phone path). The old 
 
 ### Backup
 
-History, contacts, and files ride in [[Backup & Restore|11 System#backup--restore]].
+History, contacts, and files ride in [[Backup & Restore|12 System#backup--restore]].

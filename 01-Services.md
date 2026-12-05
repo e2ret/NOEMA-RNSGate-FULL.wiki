@@ -27,7 +27,7 @@ From **v1.1.21**, buttons at the top can hide Globe, Services, or Architecture; 
 
 ### System metrics
 
-Refresh about every 10 seconds (or slower; see [[polling frequency|11 System#dashboard-polling-frequency]]):
+Refresh about every 10 seconds (or slower; see [[polling frequency|12 System#dashboard-polling-frequency]]):
 
 | Metric | Meaning | Colour bands |
 |--------|---------|--------------|
@@ -44,7 +44,7 @@ Refresh about every 10 seconds (or slower; see [[polling frequency|11 System#das
 Arcs from the gateway to each TCP / Backbone **client** interface in the Reticulum config. Solid + pulse = up; dashed = down or no link. Legend: Connected / No link / Gateway.
 
 - Drag to rotate; wheel or buttons to zoom; click a marker to focus
-- Positions from an **offline** GeoIP DB (install under **System → Globe**; [[Globe|11 System#globe]]). No IP leaves the gateway for lookup
+- Positions from an **offline** GeoIP DB (install under **System → Globe**; [[Globe|12 System#globe]]). No IP leaves the gateway for lookup
 - Gateway point set in the same place
 - No IP (RNode, I2P) and clients of *your* TCP server are omitted. View only; nothing is switched from the globe
 
@@ -58,7 +58,7 @@ Arcs from the gateway to each TCP / Backbone **client** interface in the Reticul
 | **nomadnet** | Nomadnet node / pages |
 | **rbrowser** | Nomadnet browser UI |
 | **wardrive_bot** / **wardrive_map** | Beacon collector and map (see [[03 Wardrive]]) |
-| **noema-voice** | Voice room server (see [[12 Voice]], **v1.2.0+**) |
+| **noema-voice** | Voice room server (see [[09 Voice]], **v1.2.0+**) |
 
 > **Lite difference:** Lite runs a separate `rnsd`. Full does not. Routing and interfaces still show on [[Nodes|02 Nodes]].
 

@@ -203,6 +203,8 @@ Python, RNS, LXMF, lxmfy, nomadnet, paho-mqtt, Flask. **UPDATE** / **INSTALL** f
 | Globe: maxminddb missing | **Update NOEMA**; refresh Globe after a minute |
 | Voice Start stays inactive | **Update NOEMA** then Start; `systemctl status noema-voice` |
 | BT: No default controller | Hardware/driver (e.g. Tanix W2); USB BT dongle — see [[09 Voice]] |
+| Radio ON AIR / phone cannot dial | Wait for stamps (`journalctl -u noema-radio -f`); Call ID + Sideband **SHQ** half duplex — [[09 Voice#radio-lxst-station--v121]] |
+| Radio `ffmpeg: missing` | **Update NOEMA** once, or `apt install ffmpeg` |
 | Whitelist drops you | Your **sender** hex, not gateway |
 | RAM climbs | Nightly restart; inspect bridge journal |
 | TCP stuck after outage | TCP watchdog; `rnstatus`; watchdog log |

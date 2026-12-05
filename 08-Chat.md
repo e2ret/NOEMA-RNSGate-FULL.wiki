@@ -38,7 +38,7 @@ On new message:
 
 #### Sound settings (v1.1.28)
 
-Under [[System|11 System]] → **System** (not Chat Settings):
+Under [[System|12 System]] → **System** (not Chat Settings):
 
 | Setting | Values |
 |---------|--------|
@@ -50,7 +50,7 @@ Stored on the gateway (`~/.config/noema/sound.json` on the phone path). The old 
 
 ### History
 
-[[System|11 System]] → **Chat Settings**: max messages, max attachment MB, **Save limits**, **Clean files now**, **Clear all history**. Or **Remove** in a chat.
+[[System|12 System]] → **Chat Settings**: max messages, max attachment MB, **Save limits**, **Clean files now**, **Clear all history**. Or **Remove** in a chat.
 
 ### Mobile
 

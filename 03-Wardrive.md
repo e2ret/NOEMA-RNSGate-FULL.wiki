@@ -6,6 +6,8 @@ Live LoRa coverage from GPS beacons this gateway hears. The phone announces coor
 
 From **wardrive_bot 0.2.0** (gateway **v1.1.20+**) the bot is **beacon-only**: listens for `wardrive.beacon` from NOEMA Beacon. LXMF chat/collector/probe/ping destinations from older builds are gone. Config is mainly `display_name` + `db_path`.
 
+**v1.2.0+:** if the map iframe is empty after upgrading from 1.1.x, run **System → Update NOEMA** once. `post-update.sh` creates and starts `wardrive_bot` / `wardrive_map` (older Update only tried to enable units that were never installed). Globe / GeoIP needs `maxminddb` in the dashboard venv — the same Update installs it.
+
 ## Phone: NOEMA Beacon
 
 Supported path from **v1.1.18**: APK under `noema-beacon/` in the release. BLE **RNode** + GPS beacons.

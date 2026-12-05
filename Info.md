@@ -9,7 +9,7 @@
 - Traffic encrypted at the protocol layer
 - Address is a hash of the public key
 
-Packets take whatever path is available. NOEMA RNSGate Full keeps those links up. In Full, the **dashboard** process owns the Reticulum instance (`RNS.Reticulum` on `~/.reticulum`). Lite runs a separate `rnsd` for that. Bridge, Nomadnet, rBrowser, and wardrive_bot attach as shared-instance clients.
+Packets take whatever path is available. NOEMA RNSGate Full keeps those links up. In Full, the **dashboard** process owns the Reticulum instance (`RNS.Reticulum` on `~/.reticulum`). Lite runs a separate `rnsd` for that. Bridge, Nomadnet, rBrowser, wardrive_bot, and **noema-voice** (from **1.2.0**) attach as shared-instance clients. Voice rooms are documented under [[12 Voice]].
 
 Every announce the gateway hears can appear on the [[Nodes|02 Nodes]] radar, including nodes you never messaged.
 

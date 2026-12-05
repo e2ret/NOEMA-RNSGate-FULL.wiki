@@ -14,7 +14,7 @@ From v1.1.13 the top round buttons are a **left sidebar**:
 |-------|-------|
 | Monitoring | Services, Nodes, Wardrive, Logs |
 | Network | RNode, I2P, SDR |
-| Messaging | Chat, Nomadnet |
+| Messaging | Chat, Voice, Nomadnet |
 | System | Configs, System |
 
 Sidebar header: logo, uptime, dashboard version, clock, gateway IP. EN/RU sits next to the page title. Phone: ☰ slides the sidebar in.
@@ -58,6 +58,7 @@ Arcs from the gateway to each TCP / Backbone **client** interface in the Reticul
 | **nomadnet** | Nomadnet node / pages |
 | **rbrowser** | Nomadnet browser UI |
 | **wardrive_bot** / **wardrive_map** | Beacon collector and map (see [[03 Wardrive]]) |
+| **noema-voice** | Voice room server (see [[12 Voice]], **v1.2.0+**) |
 
 > **Lite difference:** Lite runs a separate `rnsd`. Full does not. Routing and interfaces still show on [[Nodes|02 Nodes]].
 

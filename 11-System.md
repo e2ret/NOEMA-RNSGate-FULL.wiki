@@ -14,25 +14,32 @@ Left sub-tabs (phone: button row): **Operations** (Quick Commands, Maintenance, 
 | **RESTART DASHBOARD** | Restart dashboard + owned RNS; page reloads when up |
 | **MEMORY** / **UPTIME** | Host stats |
 | **CLEAN LOGS** | Trim journals / syslog bulk |
-| **⬆ UPDATE NOEMA** | Pull from GitHub and restart core services |
+| **⬆ UPDATE NOEMA** | Pull from GitHub, run `post-update.sh`, restart core services |
 
 Long interactive work: prefer the [[Logs|04 Logs]] terminal. Quick Commands are one-shot output.
 
 #### Update NOEMA
 
-Typical flow: `git fetch` + hard align to `origin/main`, pip upgrades, restart dashboard and bridge.
+**v1.2.0+** flow (wait until it finishes — pip can take several minutes):
 
-Header badge **⬆ UPDATE** when the box is behind `origin/main` and git works.
+1. `git fetch` + hard reset to `origin/main`
+2. `scripts/post-update.sh` — Python deps (including **maxminddb**), Voice package + `noema-voice.service`, **wardrive_bot** / **wardrive_map** units, enable/start
+3. Restart dashboard, bridge, wardrive, Voice
 
-**v1.1.28:** if `git` is missing (common on Ubuntu Touch phones) or `git fetch` fails, the UI shows that fact instead of hiding the control as “already up to date”. Install/update then needs SSH or a host that has git, or a manual copy of the release pack.
+Header badge **⬆ UPDATE** when the box is behind `origin/main` and git works. The System tab always has **Update NOEMA**.
+
+If `git` is missing or fetch fails, the UI says so. Then use SSH with a git clone of FULL, or reinstall from the [release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.0).
 
 > Uncommitted local edits on the device are overwritten by the update path.
+> You should **not** need hand `pip install` / `systemctl enable` after a successful Update.
 
 #### Manual update (SSH / terminal)
 
 ```bash
-cd /root/NOEMA-RNSGate-FULL && git fetch origin && git reset --hard origin/main
-systemctl restart dashboard noema_lxmf_bridge
+cd /root/NOEMA-RNSGate-FULL
+git fetch origin && git reset --hard origin/main
+bash scripts/post-update.sh
+systemctl restart dashboard noema_lxmf_bridge wardrive_bot wardrive_map noema-voice
 ```
 
 > Do not hand-edit tracked files over SSH and expect the next pull to merge. Revert with `git checkout -- file` or accept overwrite.
@@ -147,7 +154,7 @@ Restart bridge after edit. Reply path: immediate “Thinking…”, then “AI�
 
 ### Telegram
 
-BotFather token + chat id → Save → Test. Checkboxes: Bridge messages / Chat messages.
+BotFather token + chat id → Save → Test. Checkboxes: Bridge messages / Chat messages / **Voice** incoming call ring (**v1.2.0**).
 
 ### Backup & Restore
 
@@ -166,7 +173,7 @@ BotFather token + chat id → Save → Test. Checkboxes: Bridge messages / Chat 
 
 - Gateway lat/lon (or pick on globe) → `dashboard/netmap.json`, in backup
 - Offline GeoIP: **Download** DB-IP City Lite (~100 MB, resumes) or **Choose file…** (`.mmdb` / `.mmdb.gz` / `ipcity.bin`). No online IP lookup from the gateway
-- `maxminddb` needed for `.mmdb` (`install.sh`); not for `ipcity.bin`
+- `maxminddb` needed for `.mmdb` (`install.sh` / **Update NOEMA** / `post-update.sh` from **1.2.0**); not for `ipcity.bin`. Opening Globe also tries to install the package if missing.
 
 `ipcity.bin` is compact DB-IP City Lite for Noema Snitch format; not shipped in the git tree (size). Monthly DB-IP releases can replace the file anytime.
 
@@ -190,11 +197,15 @@ Python, RNS, LXMF, lxmfy, nomadnet, paho-mqtt, Flask. **UPDATE** / **INSTALL** f
 | I2P flaky first minutes | Wait 5-10 min |
 | Unknown IP | Router clients or `ping noema.local` |
 | Telegram silent | Token/chat id + Test |
-| No update badge | GitHub poll ~5 min; on phone without git expect **git-missing** text (1.1.28), not a silent “up to date” |
+| No update badge | GitHub poll ~5 min; on phone without git expect **git-missing** text; use System → Update NOEMA or SSH |
+| Empty Wardrive iframe / INACTIVE map | **Update NOEMA** once (**1.2.0** installs units); `systemctl status wardrive_map` |
+| Globe: maxminddb missing | **Update NOEMA**; refresh Globe after a minute |
+| Voice Start stays inactive | **Update NOEMA** then Start; `systemctl status noema-voice` |
+| BT: No default controller | Hardware/driver (e.g. Tanix W2); USB BT dongle — see [[12 Voice]] |
 | Whitelist drops you | Your **sender** hex, not gateway |
 | RAM climbs | Nightly restart; inspect bridge journal |
 | TCP stuck after outage | TCP watchdog; `rnstatus`; watchdog log |
 | UI heavy / many 500s on rnstatus | **1.1.27** cache; also lower polling frequency |
 | Access UI stale | Hard refresh |
 | `/ask` fails | `enabled=1`, `curl` the LLM URL from the terminal |
-| Pull blocked by local edits | `git fetch` + `git reset --hard origin/main` (loses manual edits) |
+| Pull blocked by local edits | `git fetch` + `git reset --hard origin/main` + `bash scripts/post-update.sh` |

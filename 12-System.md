@@ -20,15 +20,15 @@ Long interactive work: prefer the [[Logs|04 Logs]] terminal. Quick Commands are 
 
 #### Update NOEMA
 
-**v1.2.0+** flow (wait until it finishes — pip can take several minutes):
+**v1.2.1+** flow (wait until it finishes — pip can take several minutes):
 
 1. `git fetch` + hard reset to `origin/main`
-2. `scripts/post-update.sh` — Python deps (including **maxminddb**), Voice package + `noema-voice.service`, **wardrive_bot** / **wardrive_map** units, enable/start
-3. Restart dashboard, bridge, wardrive, Voice
+2. `scripts/post-update.sh` — Python deps (including **maxminddb**), Voice package + `noema-voice.service`, **Radio** deps (`lxst`, `ffmpeg`) + `noema-radio.service` (enabled, not started without a URL), **wardrive_bot** / **wardrive_map** units, enable/start
+3. Restart dashboard, bridge, wardrive, Voice (`noema-radio` try-restart if it was already on air)
 
 Header badge **⬆ UPDATE** when the box is behind `origin/main` and git works. The System tab always has **Update NOEMA**.
 
-If `git` is missing or fetch fails, the UI says so. Then use SSH with a git clone of FULL, or reinstall from the [release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.0).
+If `git` is missing or fetch fails, the UI says so. Then use SSH with a git clone of FULL, or reinstall from the [release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.1).
 
 > Uncommitted local edits on the device are overwritten by the update path.
 > You should **not** need hand `pip install` / `systemctl enable` after a successful Update.
@@ -40,6 +40,7 @@ cd /root/NOEMA-RNSGate-FULL
 git fetch origin && git reset --hard origin/main
 bash scripts/post-update.sh
 systemctl restart dashboard noema_lxmf_bridge wardrive_bot wardrive_map noema-voice
+systemctl try-restart noema-radio
 ```
 
 > Do not hand-edit tracked files over SSH and expect the next pull to merge. Revert with `git checkout -- file` or accept overwrite.

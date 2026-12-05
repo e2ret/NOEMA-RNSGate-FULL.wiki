@@ -2,9 +2,9 @@
 
 [![Translate](https://img.shields.io/badge/Translate-To_Your_Language-red)](https://translate.google.com/translate?sl=auto&u=https://github.com/e2ret/NOEMA-RNSGate-FULL)
 
-NOEMA RNSGate Full is the extended gateway build: Reticulum/LXMF mesh, LoRa (RNode), MQTT bridge to Home Assistant, I2P, Nomadnet, **Voice**, and a web dashboard on the device. Compared with Lite it adds the **Nodes** radar, deeper LoRa RF panels, SDR, a browser shell on Logs, interface profiles/discovery, the Wardrive map, and gateway Voice rooms.
+NOEMA RNSGate Full is the extended gateway build: Reticulum/LXMF mesh, LoRa (RNode), MQTT bridge to Home Assistant, I2P, Nomadnet, **Voice**, **Radio**, and a web dashboard on the device. Compared with Lite it adds the **Nodes** radar, deeper LoRa RF panels, SDR, a browser shell on Logs, interface profiles/discovery, the Wardrive map, gateway Voice rooms, and an LXST radio station.
 
-Docs below match dashboard **1.2.0** ([release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.0)).
+Docs below match dashboard **1.2.1** ([release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.1)).
 
 > [!CAUTION]
 > **Reticulum 1.6.x network stamps (three stages)**
@@ -23,7 +23,7 @@ Docs below match dashboard **1.2.0** ([release](https://github.com/e2ret/NOEMA-R
 | [[06 I2P]] | Anonymous overlay links |
 | [[07 SDR]] | RTL-SDR waterfall and LoRa packet detect |
 | [[08 Chat]] | Built-in LXMF chat |
-| [[09 Voice]] | Rooms, Talk Here, BT headset, dial-in, join by hash |
+| [[09 Voice]] | Rooms, Talk Here, BT headset, dial-in, join by hash, **Radio** (1.2.1) |
 | [[10 Nomadnet]] | Pages and scripts |
 | [[11 Configs]] | Config editor and interface cards |
 | [[12 System]] | Backup, updates, access, sound, globe |
@@ -54,6 +54,7 @@ Left sidebar groups pages (Monitoring, Network, Messaging, System). On a phone, 
 | Chat bubble RSSI / SNR / hops on LoRa RX | no | yes (1.1.28+) |
 | Phone speaker + System sound for chat | no | yes (1.1.28+) |
 | **Voice** rooms / Talk Here / BT headset / dial-in | no | yes (**1.2.0**) |
+| **Radio** LXST station (stream URL → Call ID) | no | yes (**1.2.1**) |
 | Separate `rnsd` systemd unit | yes | no: Reticulum runs inside the **dashboard** process |
 
 ### Home Assistant

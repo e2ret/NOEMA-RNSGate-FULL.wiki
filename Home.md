@@ -7,7 +7,7 @@ NOEMA RNSGate Full is the extended gateway build: Reticulum/LXMF mesh, LoRa (RNo
 Dashboard pages below match **1.2.1** and later. The Android app is **1.2.3** ([release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.3)).
 
 > [!IMPORTANT]
-> **Android.** Noema RNS Phone runs this gateway on a phone. Android 8 or newer, arm64, no root. [Download the APK](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/download/v1.2.3/Noema.RNS.Phone.apk). Steps: [Android](#android-123).
+> **Android.** Noema RNS Phone runs this gateway on a phone. Android 8 or newer, arm64, no root. The app has an EN / RU switch, same as the dashboard. English is the default. [Download the APK](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/download/v1.2.3/Noema.RNS.Phone.apk). Steps: [Android](#android-123).
 
 > [!CAUTION]
 > **Reticulum 1.6.x network stamps (three stages)**
@@ -40,12 +40,12 @@ Dashboard pages below match **1.2.1** and later. The Android app is **1.2.3** ([
 | Step | What happens |
 |------|----------------|
 | Install the APK | Android asks you to allow this source |
-| **Установка** | The app unpacks Alpine and clones this repository |
-| **Запустить** | The gateway starts. **Панель** opens the dashboard full screen inside the app |
-| **Работать в фоне** | Android is allowed to keep the gateway running with the screen off |
-| **Настройки** | Node name, TCP port, stamps, MQTT, radio URL |
+| **Install** | The app unpacks Alpine and clones this repository |
+| **Start** | The gateway starts. **Panel** opens the dashboard full screen inside the app |
+| **Work in background** | Android is allowed to keep the gateway running with the screen off |
+| **Settings** | Node name, TCP port, stamps, MQTT, radio URL |
 
-The gateway does not start on boot. After a reboot, open the app and press **Запустить**. A USB RNode does not show up in this build. A new chat message beeps from the phone speaker. Radio stays off until a stream URL is set.
+The gateway does not start on boot. After a reboot, open the app and press **Start**. A USB RNode does not show up in this build. A new chat message beeps from the phone speaker. Radio stays off until a stream URL is set. The **EN / RU** button is on the app screens. English is the default.
 
 ### Interface
 

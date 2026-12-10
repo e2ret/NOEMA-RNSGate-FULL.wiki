@@ -107,7 +107,7 @@ Under **System** (not Chat Settings):
 | Volume | 0-100% |
 | Test | Browser beep + phone speaker |
 
-Incoming chat triggers phone speaker when the panel is closed (Ubuntu Touch / `phablet` Pulse path). Mini-PC without that user/path silently skips speaker play.
+Incoming chat triggers phone speaker when the panel is closed (Ubuntu Touch / `phablet` Pulse path). Mini-PC without that user/path silently skips speaker play. **Noema RNS Phone** plays the wav on the Android speaker instead.
 
 ### Chat Settings
 

@@ -31,7 +31,7 @@ When a message arrives over an RNode, the bubble can show **RSSI (dBm)**, **SNR 
 On new message:
 
 - **Browser WebAudio** beep (if the panel is open and sound ≠ Off)
-- **Phone speaker** beep on the device itself (**v1.1.28**), even if the browser tab is closed (PulseAudio/`paplay` as user `phablet` on Ubuntu Touch builds)
+- **Phone speaker** beep on the device itself (**v1.1.28**), even if the browser tab is closed (PulseAudio/`paplay` as user `phablet` on Ubuntu Touch builds). **Noema RNS Phone** (1.2.3) plays the same beep on the Android speaker when the in-app panel is closed
 - Toast at the bottom of the page
 - Browser push, if permitted
 - Unread badge on Chat in the nav

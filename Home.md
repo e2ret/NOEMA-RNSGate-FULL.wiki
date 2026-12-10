@@ -4,7 +4,10 @@
 
 NOEMA RNSGate Full is the extended gateway build: Reticulum/LXMF mesh, LoRa (RNode), MQTT bridge to Home Assistant, I2P, Nomadnet, **Voice**, **Radio**, and a web dashboard on the device. Compared with Lite it adds the **Nodes** radar, deeper LoRa RF panels, SDR, a browser shell on Logs, interface profiles/discovery, the Wardrive map, gateway Voice rooms, and an LXST radio station.
 
-Docs below match dashboard **1.2.1** ([release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.1)).
+Dashboard pages below match **1.2.1** and later. The Android app is **1.2.3** ([release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.3)).
+
+> [!IMPORTANT]
+> **Android.** Noema RNS Phone runs this gateway on a phone. Android 8 or newer, arm64, no root. [Download the APK](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/download/v1.2.3/Noema.RNS.Phone.apk). Steps: [Android](#android-123).
 
 > [!CAUTION]
 > **Reticulum 1.6.x network stamps (three stages)**
@@ -27,6 +30,22 @@ Docs below match dashboard **1.2.1** ([release](https://github.com/e2ret/NOEMA-R
 | [[10 Nomadnet]] | Pages and scripts |
 | [[11 Configs]] | Config editor and interface cards |
 | [[12 System]] | Backup, updates, access, sound, globe |
+
+### Android (1.2.3)
+
+**Noema RNS Phone** is this gateway on a phone. Android 8 or newer, arm64, no root. It does not use `install.sh` or systemd.
+
+[Noema RNS Phone.apk](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/download/v1.2.3/Noema.RNS.Phone.apk). The same file is in [`noema-phone/`](https://github.com/e2ret/NOEMA-RNSGate-FULL/tree/main/noema-phone).
+
+| Step | What happens |
+|------|----------------|
+| Install the APK | Android asks you to allow this source |
+| **Установка** | The app unpacks Alpine and clones this repository |
+| **Запустить** | The gateway starts. **Панель** opens the dashboard full screen inside the app |
+| **Работать в фоне** | Android is allowed to keep the gateway running with the screen off |
+| **Настройки** | Node name, TCP port, stamps, MQTT, radio URL |
+
+The gateway does not start on boot. After a reboot, open the app and press **Запустить**. A USB RNode does not show up in this build. A new chat message beeps from the phone speaker. Radio stays off until a stream URL is set.
 
 ### Interface
 
@@ -70,7 +89,7 @@ Separate integration and Lovelace card:
 
 ### Important
 
-> This build expects Linux, TCP/IP, MQTT, and basic admin skills. Distributed as-is; no warranty.
+> The `install.sh` path expects Linux, TCP/IP, MQTT, and basic admin skills. Distributed as-is; no warranty. The phone path is [Android](#android-123).
 
 > Full puts a root shell in the browser on [[Logs|04 Logs]]. If the dashboard port is open to the internet without VPN, auth proxy, or IP allowlist, that shell is open too.
 

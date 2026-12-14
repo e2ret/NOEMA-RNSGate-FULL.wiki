@@ -60,10 +60,11 @@ Arcs from the gateway to each TCP / Backbone **client** interface in the Reticul
 | **wardrive_bot** / **wardrive_map** | Beacon collector and map (see [[03 Wardrive]]) |
 | **noema-voice** | Voice room server (see [[09 Voice]], **v1.2.0+**) |
 | **noema-radio** | LXST radio station / radio-lxst (see [[09 Voice#radio-lxst-station--v121]], **v1.2.1+**; idle until ON AIR) |
+| **lxmd** | Optional LXMF Propagation Node (`~/.lxmd/config`, **v1.2.4+**; disabled by default; sets `enable_node = no` in Nomadnet on start) |
 
 > **Lite difference:** Lite runs a separate `rnsd`. Full does not. Routing and interfaces still show on [[Nodes|02 Nodes]].
 
-Each row: status dot, ACTIVE/INACTIVE, start / stop / restart. Addresses sit under the service with a copy button.
+Each row: status dot, ACTIVE/INACTIVE, start / stop / restart. Addresses sit under the service with a copy button (`lxmd` also shows queued messages and synced peer count from `~/.lxmd/storage/lxmf`).
 
 - **RESTART ALL**: ordered restart of the stack
 - **ANNOUNCE**: send an announce now
@@ -80,4 +81,4 @@ Examples:
 
 ### Network topology
 
-Right side: animated diagram of the gateway and live interfaces/services (RNode, TCP, MQTT, I2P, Voice, **Radio**, Nomadnet, rBrowser) with state.
+Right side: animated diagram of the gateway and live interfaces/services (RNode, TCP, MQTT, I2P, Voice, **Radio**, **lxmd**, Nomadnet, rBrowser) with state.

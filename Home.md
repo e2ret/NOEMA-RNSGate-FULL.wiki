@@ -4,7 +4,7 @@
 
 NOEMA RNSGate Full is the extended gateway build: Reticulum/LXMF mesh, LoRa (RNode), MQTT bridge to Home Assistant, I2P, Nomadnet, **Voice**, **Radio**, and a web dashboard on the device. Compared with Lite it adds the **Nodes** radar, deeper LoRa RF panels, SDR, a browser shell on Logs, interface profiles/discovery, the Wardrive map, gateway Voice rooms, and an LXST radio station.
 
-Dashboard pages below match **1.2.1** and later. The Android app is **1.2.3** ([release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.3)).
+Dashboard pages below match **1.2.4** and later. The Android app is **1.2.3** ([release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.3)).
 
 > [!IMPORTANT]
 > **Android.** Noema RNS Phone runs this gateway on a phone. Android 8 or newer, arm64, no root. The app has an EN / RU switch, same as the dashboard. English is the default. [Download the APK](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/download/v1.2.3/Noema.RNS.Phone.apk). Steps: [Android](#android-123).
@@ -74,6 +74,7 @@ Left sidebar groups pages (Monitoring, Network, Messaging, System). On a phone, 
 | Phone speaker + System sound for chat | no | yes (1.1.28+) |
 | **Voice** rooms / Talk Here / BT headset / dial-in | no | yes (**1.2.0**) |
 | **Radio** LXST station (stream URL → Call ID) | no | yes (**1.2.1**) |
+| Dedicated **`lxmd`** Propagation Node (optional service + stats) | no | yes (**1.2.4**) |
 | Separate `rnsd` systemd unit | yes | no: Reticulum runs inside the **dashboard** process |
 
 ### Home Assistant

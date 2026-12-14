@@ -23,12 +23,12 @@ Long interactive work: prefer the [[Logs|04 Logs]] terminal. Quick Commands are 
 **v1.2.1+** flow (wait until it finishes — pip can take several minutes):
 
 1. `git fetch` + hard reset to `origin/main`
-2. `scripts/post-update.sh` — Python deps (including **maxminddb**), Voice package + `noema-voice.service`, **Radio** deps (`lxst`, `ffmpeg`) + `noema-radio.service` (enabled, not started without a URL), **wardrive_bot** / **wardrive_map** units, enable/start
+2. `scripts/post-update.sh` — Python deps (including **maxminddb**), Voice package + `noema-voice.service`, **Radio** deps (`lxst`, `ffmpeg`) + `noema-radio.service` (enabled, not started without a URL), **`lxmd.service`** (**v1.2.4+**, disabled by default), **wardrive_bot** / **wardrive_map** units, enable/start
 3. Restart dashboard, bridge, wardrive, Voice (`noema-radio` try-restart if it was already on air)
 
-Header badge **⬆ UPDATE** when the box is behind `origin/main` and git works. The System tab always has **Update NOEMA**.
+Header badge **⬆ UPDATE** appears when the box is behind `origin/main` (hidden when offline/unreachable since **v1.2.4**). The System tab always has **Update NOEMA**.
 
-If `git` is missing or fetch fails, the UI says so. Then use SSH with a git clone of FULL, or reinstall from the [release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.1).
+If `git` is missing, the UI says so. Then use SSH with a git clone of FULL, or reinstall from the [release](https://github.com/e2ret/NOEMA-RNSGate-FULL/releases/tag/v1.2.1).
 
 > Uncommitted local edits on the device are overwritten by the update path.
 > You should **not** need hand `pip install` / `systemctl enable` after a successful Update.
@@ -111,7 +111,7 @@ Incoming chat triggers phone speaker when the panel is closed (Ubuntu Touch / `p
 
 ### Chat Settings
 
-Message/file retention limits; **Save limits**, **Clean files now**, **Clear all history**. Sound controls no longer live here.
+Message/file retention limits; **Save limits**, **Clean files now**, **Clear all history**. Under **LXMF Propagation Node**, **Own lxmd** (**v1.2.4+**) inserts this gateway's own `lxmd` propagation node address in one click. Sound controls no longer live here.
 
 ### Access Control
 
@@ -161,8 +161,8 @@ BotFather token + chat id → Save → Test. Checkboxes: Bridge messages / Chat 
 
 | Category | Contents |
 |----------|----------|
-| configs | reticulum, bridge (access/chat_access/llm), nomadnet, i2p tunnels, dashboard_override |
-| identity | LXMF bridge/chat, reticulum, i2p keys, destinations |
+| configs | reticulum, bridge (access/chat_access/llm), nomadnet, **`lxmd`** (`~/.lxmd/config`, **v1.2.4+**), i2p tunnels, dashboard_override |
+| identity | LXMF bridge/chat, **`lxmd`** (`~/.lxmd/identity`, **v1.2.4+**), reticulum, i2p keys, destinations |
 | pages | Nomadnet `.mu` |
 | scripts | `.py` / `.sh` |
 | data | chat history/contacts/files, monitored_nodes, node_tracker |

@@ -16,6 +16,10 @@ password = yourpassword
 
 **SAVE** restarts the bridge. Metrics show **MQTT BROKER: OK** when linked.
 
+#### lxmd (**v1.2.4+**)
+
+`~/.lxmd/config` (propagation node limits, `autopeer_maxdepth`, `max_peers`, `remote_peering_cost_max`).
+
 #### nomadnet
 
 Name, description, storage.
@@ -38,9 +42,11 @@ Phone (**v1.1.21**): LXMF / Nomadnet / Reticulum tabs wrap like System.
 
 ### RNS Interfaces
 
+Compact header (**v1.2.4+**) keeps `transport` toggle, **Profiles**, **Discovered**, **↻**, and **+ ADD** in one row; **Profiles** and **Discovered** open as collapsible drawers. Category tabs (**All** / **Local** / **Radio** / **Network** / **Active**) and a quick search (`×`) sit directly above the list.
+
 #### enable_transport
 
-Pill toggles whole-node transit. Dot = config value; ON/OFF writes immediately.
+Header pill toggles whole-node transit (`ON`/`OFF` writes immediately).
 
 #### Interface profiles
 
@@ -63,7 +69,7 @@ Nothing auto-connects.
 
 #### Grouping
 
-Local → radio (RNode) → network (TCP, Backbone, I2P). Disabled cards in a group fold to one line.
+Local → radio (RNode) → network (TCP, Backbone, I2P). In **All** view, click any group header (`▾`/`▸`) to collapse or expand it (**v1.2.4+**). Disabled cards in a group fold to one line.
 
 #### Cards
 

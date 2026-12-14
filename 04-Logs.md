@@ -8,7 +8,7 @@ Three columns in Full: journal viewer (left), **web terminal** (centre), **LXMF 
 
 | Control | Role |
 |---------|------|
-| Service selector | dashboard, noema_lxmf_bridge, nomadnet, rbrowser, wardrive_bot, wardrive_map, noema-voice, **noema-radio** (1.2.1) |
+| Service selector | dashboard, noema_lxmf_bridge, nomadnet, **lxmd** (**1.2.4**), rbrowser, wardrive_bot, wardrive_map, noema-voice, **noema-radio** (1.2.1) |
 | **Refresh** | Manual reload |
 | **Auto** | Refresh every 3 s |
 | **Clear view** | Clears the pane only (disk journals stay) |

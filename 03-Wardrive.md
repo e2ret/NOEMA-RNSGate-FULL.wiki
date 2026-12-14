@@ -10,20 +10,20 @@ From **wardrive_bot 0.2.0** (gateway **v1.1.20+**) the bot is **beacon-only**: l
 
 ## Phone: NOEMA Beacon
 
-Supported path from **v1.1.18**: APK under `noema-beacon/` in the release. BLE **RNode** + GPS beacons.
+Supported path from **v1.1.18**: APK under `noema-beacon/` in the release (`noema-beacon.apk` / `noema-beacon-0.1.6.apk`). BLE & Classic SPP **RNode** + GPS beacons.
 
 1. Install `noema-beacon.apk`; allow Bluetooth, location, notifications.
 2. Close Sideband / Columba so the RNode is free.
-3. **RNode settings**: match gateway frequency / BW / SF / CR / power. Beacon **0.1.5** (with **v1.1.19**) allows TX power **0-30 dBm**.
+3. **Settings** tab (**v1.2.4+**, **0.1.6**): scan includes paired `bondedDevices` (Classic SPP & BLE); match gateway frequency / BW / SF / CR / power (`0-30 dBm`). Uses `flowControl = false` and generates/caches a 14-byte RNS 1.6.2 destination stamp (`18`-byte `ext_payload`).
 4. **GPS** (satellites / fake GPS) or **Maps** (fused GPS + Wi-Fi + network).
-5. **Start**. **Send now** for one immediate beacon.
+5. **Start**. **Send now** for one immediate beacon. **Map** tab (**0.1.6**) shows OSM + offline grid, your track, and heard LoRa beacons.
 6. Copy the **beacon hash** from the status panel.
 
 Sideband's older wardrive plugin is legacy. Beacon is the primary phone client.
 
 ## Dashboard filter
 
-Paste the beacon hash → **Show**. Embedded map reloads with `?sender=…`. **All** clears the filter.
+Paste the beacon hash → **Show** (auto-saves a chip under **Saved** in browser `localStorage`). Click a chip to switch beacons, **✎** to set a custom name, **×** to remove it, or **All** to show every beacon (**v1.2.4+**). Embedded map reloads with `?sender=…`.
 
 ## Clear coverage database
 
@@ -39,13 +39,13 @@ Paste the beacon hash → **Show**. Embedded map reloads with `?sender=…`. **A
 
 Missing RSSI (RNode floor near −157 dBm) still draws a point.
 
-Beacon list on the right: time, coordinates, RSSI. Discovery limited to **RNode** (+ Labels). Node List / Open file / Share hidden; heat + live beacons are the focus.
+Beacon list on the right: time, coordinates, NOEMA-styled `RSSI`/`SNR`/`Q` bars, and source badge (**v1.2.4+**). Discovery limited to **RNode** (+ Labels). Node List / Open file / Share hidden; heat + live beacons are the focus.
 
 **v1.1.23+:** theme / size / tileset sit in a bottom bar, separate from OSM credit. Attribution is an **i** control; full OpenStreetMap text opens on tap (**v1.1.25** fixes the empty pill).
 
 **v1.1.20+:** with `basemap_provider: "osm"`, tileset dropdown Dark / Liberty / Light ([OpenFreeMap](https://openfreemap.org/), no API key) plus OSM raster. Choice in the browser; chrome theme is separate. **Signal Overlay** is on/off for gateway-heard heat (no uplink/downlink cycle).
 
-Phone (**v1.1.21**): full-width map; beacons as collapsible bottom bar; overlay top-right.
+Phone (**v1.1.21+**, expanded in **v1.2.4**): full-width map; beacons as collapsible bottom bar (`66–68vh` expanded with compact date filter); overlay top-right.
 
 ## Services and logs
 

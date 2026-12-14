@@ -29,6 +29,7 @@ Dot = one node. Brightness follows type. Hover: type, name or address prefix, ho
 | **LXMF** | Messaging endpoint (person or bot) |
 | **Nomadnet** | Publishes Micron pages |
 | **PropNode** | LXMF store-and-forward relay |
+| **Beacon** | `wardrive.beacon` GPS tracker (**v1.2.4+**) |
 | **RNS** | Other Reticulum nodes |
 
 ### Filters
@@ -59,6 +60,8 @@ Click a non-Nomadnet address for the path window (known hops, interface, next ho
 
 - **REFRESH**: reload from stored announces
 - **Clear**: wipe the known-node list
+- **Search (`×`)**: filter by name, hash, or type with one-click clear (**v1.2.4+**)
+- **Air log (`Via`)**: shows `Local` for `Local shared instance` and keeps all 7 columns compact without horizontal scroll (**v1.2.4+**)
 
 ### Practical use
 

@@ -58,4 +58,19 @@ Stored on the gateway (`~/.config/noema/sound.json` on the phone path). The old 
 
 ### Backup
 
-History, contacts, and files ride in [[Backup & Restore|12 System#backup--restore]].
+History, contacts, room state, and files ride in [[Backup & Restore|12 System#backup--restore]].
+
+### Common Room & LXMF Group Hub (v1.2.5)
+
+The **Common** room at the top of the contact list works both between NOEMA gateways and as a Group Hub for standard LXMF clients (**Sideband**, **Columba**, **MeshChat**, **NomadNet**):
+
+- `/join [nick]` — join the room, set nickname, and receive the last 5 messages
+- `/leave` — leave the room
+- `/who` — list current members
+- `/history` — last 10 messages
+
+Deliveries fan out in parallel per member so an offline peer does not delay online members. Click **⚙** on the room card (or header) to manage members, rename the room, or toggle **Group Hub mode**. Telegram notifications for the room can be toggled separately via **Room messages** (`notify_room`).
+
+### Echo / Signal bot (v1.2.5)
+
+Enable **Echo /ping** in Chat Settings (`~/dashboard/chat_echo.json`) to auto-reply to `/ping` or `/signal` with `PONG · Via: <iface> · Hops: <n> · RSSI: <dBm> · SNR: <dB>` (omitting RSSI/SNR for non-LoRa links).

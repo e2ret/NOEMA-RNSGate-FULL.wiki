@@ -20,13 +20,13 @@ Published info page address is under Nomadnet on [[Services|01 Services#services
 
 1. Pick a tab (`index.mu`, `nomadnet.mu`, or your files)
 2. Edit
-3. **SAVE** (nomadnet restarts)
+3. **SAVE** (writes immediately without restarting `nomadnet`)
 
 **+ NEW**: filename without extension.
 
 #### MICRON COMPOSER
 
-Visual Micron helpers on the same tab.
+Built-in offline **Micron Page Composer v1.0** (`v1.2.5`) on the same tab: visual WYSIWYG editor (headings `H1–H3`, bold/italic/underline, alignment, text color & background fill, lists, links, dividers) with reverse `.mu` parsing and live `.mu` compilation.
 
 #### Micron scraps
 

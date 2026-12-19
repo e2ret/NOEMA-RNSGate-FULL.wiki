@@ -2,7 +2,7 @@
 
 From **v1.2.0**: live voice rooms on the gateway (NOEMA Voice / LXST), Talk Here with a headset, dial-in from phone clients, and gateway↔gateway join by hash.
 
-From **v1.2.1**: **Radio** on the same tab — broadcast a stream URL as an LXST station (Call ID for Sideband / rnphone).
+From **v1.2.1**: **Radio** on the same tab. Broadcast a stream URL as an LXST station (Call ID for Sideband / rnphone).
 
 Sidebar: **Messaging → Voice**.
 
@@ -44,16 +44,16 @@ Outbound gateway → phone is **not** supported.
 
 ## Bluetooth headset
 
-1. `bluetoothctl list` must show a controller. If empty (`No default controller available`), the board has no working BT under Linux — use a **USB Bluetooth dongle** (common on Amlogic TV boxes such as Tanix W2 / S905W2).
+1. `bluetoothctl list` must show a controller. If empty (`No default controller available`), the board has no working BT under Linux; use a **USB Bluetooth dongle** (common on Amlogic TV boxes such as Tanix W2 / S905W2).
 2. Put buds in pairing mode; disconnect them from the phone.
 3. **Find headset** → tap the device → pair/connect.
 4. Prefer **HFP** (hands-free). Talk Here forces Pulse defaults to `bluez_output` / `bluez_input` when buds are up so USB audio does not steal the sink.
 
 Helpers (installed by Update / install): `/usr/local/bin/noema-bt-headset.sh`.
 
-## Radio (LXST station) — v1.2.1
+## Radio (LXST station), v1.2.1
 
-Block **3. Radio** on the Voice page. The gateway rebroadcasts an Icecast/HTTP stream (or similar) as an LXST “call”. Listeners dial the **Call ID** — they do not paste it back into the dashboard.
+Block **3. Radio** on the Voice page. The gateway rebroadcasts an Icecast/HTTP stream (or similar) as an LXST “call”. Listeners dial the **Call ID**; they don't paste it back into the dashboard.
 
 1. Set **station name**, **stream URL** (`http…` / `https…`), optional **slots**.
 2. **ON AIR**. Status becomes `on air` when systemd is up; `ffmpeg: ok` must show.

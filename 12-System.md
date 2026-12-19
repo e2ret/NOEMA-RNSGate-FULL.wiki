@@ -20,10 +20,10 @@ Long interactive work: prefer the [[Logs|04 Logs]] terminal. Quick Commands are 
 
 #### Update NOEMA
 
-**v1.2.1+** flow (wait until it finishes — pip can take several minutes):
+**v1.2.1+** flow (wait until it finishes; pip can take several minutes):
 
 1. `git fetch` + hard reset to `origin/main`
-2. `scripts/post-update.sh` — Python deps (including **maxminddb**), Voice package + `noema-voice.service`, **Radio** deps (`lxst`, `ffmpeg`) + `noema-radio.service` (enabled, not started without a URL), **`lxmd.service`** (**v1.2.4+**, disabled by default), **wardrive_bot** / **wardrive_map** units, enable/start
+2. `scripts/post-update.sh`: installs Python deps (including **maxminddb**), Voice package + `noema-voice.service`, **Radio** deps (`lxst`, `ffmpeg`) + `noema-radio.service` (enabled, not started without a URL), **`lxmd.service`** (**v1.2.4+**, disabled by default), **wardrive_bot** / **wardrive_map** units, enable/start
 3. Restart dashboard, bridge, wardrive, Voice (`noema-radio` try-restart if it was already on air)
 
 Header badge **⬆ UPDATE** appears when the box is behind `origin/main` (hidden when offline/unreachable since **v1.2.4**). The System tab always has **Update NOEMA**.
@@ -202,8 +202,8 @@ Python, RNS, LXMF, lxmfy, nomadnet, paho-mqtt, Flask. **UPDATE** / **INSTALL** f
 | Empty Wardrive iframe / INACTIVE map | **Update NOEMA** once (**1.2.0** installs units); `systemctl status wardrive_map` |
 | Globe: maxminddb missing | **Update NOEMA**; refresh Globe after a minute |
 | Voice Start stays inactive | **Update NOEMA** then Start; `systemctl status noema-voice` |
-| BT: No default controller | Hardware/driver (e.g. Tanix W2); USB BT dongle — see [[09 Voice]] |
-| Radio ON AIR / phone cannot dial | Wait for stamps (`journalctl -u noema-radio -f`); Call ID + Sideband **SHQ** half duplex — [[09 Voice#radio-lxst-station--v121]] |
+| BT: No default controller | Hardware/driver (e.g. Tanix W2); USB BT dongle, see [[09 Voice]] |
+| Radio ON AIR / phone cannot dial | Wait for stamps (`journalctl -u noema-radio -f`); Call ID + Sideband **SHQ** half duplex, see [[09 Voice#radio-lxst-station-v121]] |
 | Radio `ffmpeg: missing` | **Update NOEMA** once, or `apt install ffmpeg` |
 | Whitelist drops you | Your **sender** hex, not gateway |
 | RAM climbs | Nightly restart; inspect bridge journal |

@@ -64,10 +64,10 @@ History, contacts, room state, and files ride in [[Backup & Restore|12 System#ba
 
 The **Common** room at the top of the contact list works both between NOEMA gateways and as a Group Hub for standard LXMF clients (**Sideband**, **Columba**, **MeshChat**, **NomadNet**):
 
-- `/join [nick]` — join the room, set nickname, and receive the last 5 messages
-- `/leave` — leave the room
-- `/who` — list current members
-- `/history` — last 10 messages
+- `/join [nick]`: join the room, set nickname, and receive the last 5 messages
+- `/leave`: leave the room
+- `/who`: list current members
+- `/history`: last 10 messages
 
 Deliveries fan out in parallel per member so an offline peer does not delay online members. Click **⚙** on the room card (or header) to manage members, rename the room, or toggle **Group Hub mode**. Telegram notifications for the room can be toggled separately via **Room messages** (`notify_room`).
 
